@@ -1,4 +1,5 @@
-import DemoSection from "@/components/DemoSection";
+import SquashView from "@/components/SquashView";
+import data from "@/lib/squash-data";
 
 export default function Home() {
   return (
@@ -19,10 +20,10 @@ export default function Home() {
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <a
-            href="#demo"
+            href="#squash"
             className="cursor-pointer rounded-lg bg-accent px-6 py-3 font-semibold text-bg-primary hover:brightness-110 transition duration-200"
           >
-            Try the demo
+            See a squash
           </a>
           <a
             href="https://github.com/patrickclery/ruly"
@@ -33,8 +34,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Interactive Demo */}
-      <DemoSection />
+      <section id="squash" className="mx-auto max-w-6xl px-4 py-16">
+        <SquashView recipes={data.recipes} corpus={data.corpus.files} />
+      </section>
 
       {/* Feature highlights */}
       <section className="mx-auto max-w-4xl px-4 py-16">

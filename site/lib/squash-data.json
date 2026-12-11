@@ -1,0 +1,542 @@
+{
+  "benchmark": {
+    "baselines": {
+      "loadAll": 9972,
+      "nativeFloor": 8098
+    },
+    "encoding": "cl100k_base",
+    "label": "fixture",
+    "medians": {
+      "vsLoadAll": 74.3,
+      "vsNativeFloor": 68.4
+    },
+    "mediansExcludingUnreferenced": {
+      "vsLoadAll": 70.9,
+      "vsNativeFloor": 63.0
+    }
+  },
+  "corpus": {
+    "files": [
+      {
+        "dir": "bugs",
+        "kind": "rule",
+        "path": "bugs/investigation.md",
+        "requires": [
+          "bugs/logs.md"
+        ]
+      },
+      {
+        "dir": "bugs",
+        "kind": "rule",
+        "path": "bugs/logs.md",
+        "requires": []
+      },
+      {
+        "dir": "commands",
+        "kind": "command",
+        "path": "commands/open-pr.md",
+        "requires": []
+      },
+      {
+        "dir": "commands",
+        "kind": "command",
+        "path": "commands/triage.md",
+        "requires": []
+      },
+      {
+        "dir": "comms",
+        "kind": "rule",
+        "path": "comms/issue-tracker.md",
+        "requires": []
+      },
+      {
+        "dir": "comms",
+        "kind": "rule",
+        "path": "comms/status-updates.md",
+        "requires": []
+      },
+      {
+        "dir": "core",
+        "kind": "rule",
+        "path": "core/communication.md",
+        "requires": []
+      },
+      {
+        "dir": "core",
+        "kind": "rule",
+        "path": "core/principles.md",
+        "requires": []
+      },
+      {
+        "dir": "database",
+        "kind": "rule",
+        "path": "database/migrations.md",
+        "requires": []
+      },
+      {
+        "dir": "database",
+        "kind": "rule",
+        "path": "database/queries.md",
+        "requires": []
+      },
+      {
+        "dir": "frontend",
+        "kind": "rule",
+        "path": "frontend/accessibility.md",
+        "requires": []
+      },
+      {
+        "dir": "frontend",
+        "kind": "rule",
+        "path": "frontend/components.md",
+        "requires": []
+      },
+      {
+        "dir": "frontend",
+        "kind": "rule",
+        "path": "frontend/styling.md",
+        "requires": []
+      },
+      {
+        "dir": "git",
+        "kind": "rule",
+        "path": "git/branches.md",
+        "requires": []
+      },
+      {
+        "dir": "git",
+        "kind": "rule",
+        "path": "git/commits.md",
+        "requires": []
+      },
+      {
+        "dir": "review",
+        "kind": "rule",
+        "path": "review/code-review.md",
+        "requires": []
+      },
+      {
+        "dir": "review",
+        "kind": "rule",
+        "path": "review/pull-requests.md",
+        "requires": [
+          "git/commits.md"
+        ]
+      },
+      {
+        "dir": "ruby",
+        "kind": "rule",
+        "path": "ruby/errors.md",
+        "requires": []
+      },
+      {
+        "dir": "ruby",
+        "kind": "rule",
+        "path": "ruby/logging.md",
+        "requires": [
+          "ruby/style.md"
+        ]
+      },
+      {
+        "dir": "ruby",
+        "kind": "rule",
+        "path": "ruby/performance.md",
+        "requires": []
+      },
+      {
+        "dir": "ruby",
+        "kind": "rule",
+        "path": "ruby/style.md",
+        "requires": [
+          "core/principles.md"
+        ]
+      },
+      {
+        "dir": "security",
+        "kind": "rule",
+        "path": "security/input-validation.md",
+        "requires": []
+      },
+      {
+        "dir": "security",
+        "kind": "rule",
+        "path": "security/secrets.md",
+        "requires": []
+      },
+      {
+        "dir": "skills",
+        "kind": "skill",
+        "path": "skills/bug-report.md",
+        "requires": []
+      },
+      {
+        "dir": "skills",
+        "kind": "skill",
+        "path": "skills/deploy.md",
+        "requires": []
+      },
+      {
+        "dir": "skills",
+        "kind": "skill",
+        "path": "skills/release-notes.md",
+        "requires": []
+      },
+      {
+        "dir": "skills",
+        "kind": "skill",
+        "path": "skills/write-adr.md",
+        "requires": []
+      },
+      {
+        "dir": "testing",
+        "kind": "rule",
+        "path": "testing/factories.md",
+        "requires": []
+      },
+      {
+        "dir": "testing",
+        "kind": "rule",
+        "path": "testing/flaky-tests.md",
+        "requires": []
+      },
+      {
+        "dir": "testing",
+        "kind": "rule",
+        "path": "testing/rspec.md",
+        "requires": [
+          "ruby/style.md"
+        ]
+      }
+    ],
+    "unreferenced": [
+      "comms/issue-tracker.md",
+      "comms/status-updates.md",
+      "database/queries.md"
+    ]
+  },
+  "readme": {
+    "installCommand": "curl -fsSL https://raw.githubusercontent.com/patrickclery/ruly/main/setup.rb -o /tmp/ruly_setup.rb && ruby /tmp/ruly_setup.rb",
+    "overridesYaml": "# ~/.config/ruly/recipes.yml\nremotes:\n  - github: patrickclery/rules\noverrides:\n  homelab:\n    files:\n      - ~/notes/this-machine-only.md   # appended to the shared list\n    mcp_servers:\n      - grafana\n",
+    "remotesYaml": "remotes:\n  - github: patrickclery/rules\n    path: recipes.yml   # default\n    branch: main        # default\n"
+  },
+  "recipes": [
+    {
+      "command": "ruly squash bug",
+      "description": "Investigating and fixing a reported bug",
+      "listed": [
+        "core/communication.md",
+        "core/principles.md",
+        "bugs/investigation.md",
+        "bugs/logs.md",
+        "ruby/logging.md",
+        "skills/bug-report.md",
+        "commands/triage.md"
+      ],
+      "name": "bug",
+      "outputs": [
+        {
+          "content": "# Communication\n\nClear writing is part of the job. Most of the team reads your work asynchronously, often hours later and without the context you had when you wrote it.\n\n## Writing for readers who were not there\n\nLead with the conclusion. The first sentence of any update, comment or description should tell the reader what happened or what you need. Supporting detail follows, in order of importance.\n\n- Name the thing: the service, the endpoint, the job, the issue key.\n- State numbers with units and a time window: \"p95 latency rose from 180 ms to 420 ms between 14:00 and 14:20 UTC\".\n- Separate facts from guesses. Mark a guess as a guess.\n- Prefer short paragraphs and lists over walls of text.\n\n## Choosing the channel\n\nUse the issue tracker for anything that needs a record: decisions, scope changes, findings from an investigation. Use chat for quick coordination, and copy the outcome back to the issue when the conversation ends. Email is for people outside the team.\n\nA thread that runs past twenty messages is a sign that a short call would be faster. After the call, post a three-line summary in the thread so the people who missed it can catch up.\n\n## Asking for help\n\nWhen you are stuck for more than an hour, ask. A good request for help says what you are trying to do, what you tried, what you expected and what happened instead. Include the exact error text, not a paraphrase.\n\n## Disagreeing well\n\nDisagree with ideas, not people. Offer an alternative when you object, and say how strongly you feel: \"I would block on this\" reads very differently from \"small preference, take it or leave it\". Once a decision is made and recorded, support it, and reopen it only with new information.\n\n## Response times\n\nReply to direct questions within one working day, even if the reply is \"I will look at this on Thursday\". Review requests get a first response within one working day. Incidents interrupt everything else.\n\n## Meetings\n\nEvery meeting has an agenda posted beforehand and notes posted afterward. If a meeting has no agenda, it is fine to ask for one or to decline. Decisions made in a meeting are written into the relevant issue before the end of the day.\n\n## Written decisions\n\nImportant decisions are written down where the work lives, with the date, the people involved and the reasoning. A decision that only exists in someone's memory will be relitigated the next time it is questioned.\n\n# Engineering Principles\n\nThese principles apply to every change, in every part of the codebase. When a more specific rule disagrees with one of them, the specific rule wins for its own area.\n\n## Small, reviewable changes\n\nSmall, reviewable changes beat large ones. A change that touches one concern can be read in one sitting, reverted in one step and bisected without guesswork. When a task grows past a few hundred lines of diff, stop and split it: land the refactor first, then the behavior change on top of it.\n\n- One pull request, one purpose. Formatting sweeps and dependency bumps travel alone.\n- Keep the build green on every commit, not only on the last one.\n- Delete dead code in the same change that makes it dead.\n\n## Prefer the simplest design\n\nPrefer the simplest design that solves the problem in front of you. Do not build for requirements nobody has stated. An extra layer of indirection costs every future reader a little time; it has to pay that back with a concrete benefit you can name today.\n\n- Reach for a plain method before a class, and a class before a framework.\n- Duplicate a few lines twice before extracting a shared helper; extract on the third copy.\n- Configuration is code. A new setting needs a default, a test and a reason to exist.\n\n## Make it observable\n\nEvery feature should be observable in production without attaching a debugger. That means structured log lines at the boundaries, metrics for anything with a latency or a failure rate, and error reports that carry enough context to reproduce the problem.\n\n## Leave the campsite cleaner\n\nWhen you touch a file, leave it a little better than you found it: a clearer name, a missing test, a stale comment removed. Keep these improvements small and inside the scope of the change so the reviewer can still see the main point.\n\n## Ask early\n\nIf a requirement is ambiguous, ask before writing code. A two-line question in the issue thread is cheaper than a day of work in the wrong direction. Write down the answer where the next person will find it, usually in the issue itself.\n\n## Automate the second time\n\nThe first time you do a manual task, take notes. The second time, follow the notes and fix what was missing. The third time, script it and check the script in next to the code it serves.\n\n\n# Bug Investigation\n\nA good investigation ends with a root cause that explains every symptom, a fix, and a test that would have caught the bug.\n\n## Reproduce first\n\nBefore changing code, reproduce the bug. Collect the exact steps, the account or record involved, the time it happened and the error text. Reproduce it locally or in a staging environment with similar data. If you cannot reproduce it, say so in the issue and list what you tried.\n\n## Narrow it down\n\n- Find the first moment the system did something wrong. Work backward from the visible symptom through logs, queries and recent changes.\n- Check what changed: deploys, configuration changes, data migrations and dependency updates around the time the bug first appeared.\n- Bisect when a bug appeared between two known versions. It is faster than reading every commit.\n- Write down each hypothesis and the evidence that confirmed or ruled it out. This becomes the investigation summary.\n\n## Root cause versus symptom\n\nA fix that only handles the symptom, such as rescuing an error or adding a nil check, often hides the real problem. Ask why the bad state was possible in the first place. Keep asking until the answer is a decision or a defect in code you control.\n\n## The fix\n\nWrite a failing test that reproduces the bug before fixing it. The test proves the fix works and protects against regressions. Keep the fix minimal; refactoring that the fix revealed as necessary goes in a separate change.\n\n## Data repair\n\nIf the bug corrupted data, plan the repair separately from the code fix. Write the repair as a script that can run twice safely, try it on a copy of production data and record the number of rows changed.\n\n## Closing the loop\n\nUpdate the issue with the root cause, the fix and the affected scope: which users, which time window, which records. Tell support and the reporter in plain language what happened and whether they need to do anything.\n\n## Time boxing\n\nSet a time box for each stage of an investigation. If reproduction takes more than half a day, stop and share what you have learned; someone with more context may see the answer immediately. Note in the issue how much time was spent so future estimates improve.\n\n# Reading Logs During an Investigation\n\nLogs answer the question \"what did the system actually do?\". Use them before guessing.\n\n## Finding the right lines\n\nStart from an identifier you know: a request id from an error report, a user id, an order number. Search for it across all services in the time window of the incident, and widen the window by a few minutes on each side because clocks and queues add delay.\n\n- Filter by service and level first, then by identifier.\n- Sort by timestamp and read the flow in order, from the first request to the error.\n- Note gaps: a request that logs its start but never its end often points to a timeout or a crashed worker.\n\n## Correlating\n\nFollow the request id across service boundaries. When a service does not propagate the id, use timestamps and the record identifiers in the payload to connect the lines, and open an issue to add propagation.\n\n## Patterns over single lines\n\nOne error line is an anecdote. Count how often the error happens, when it started and which hosts or customers are affected. A query that groups errors by message and by hour quickly shows whether a problem is new, growing or constant background noise.\n\n## Recording evidence\n\nCopy the relevant log lines into the issue, with timestamps and the query you used to find them, so others can rerun it. Redact tokens, email addresses and other personal data before pasting. Logs expire; the issue is the permanent record.\n\n## When the logs are not enough\n\nIf you cannot answer a question from the logs, the logs are missing something. Add the line you wished you had, with the right identifiers, as part of the fix.\n\n## Retention\n\nKnow how long each log stream is kept before you need it. If an investigation depends on lines that are about to expire, export the relevant slice to the issue or to cold storage first.\n\n\n# Logging in Ruby Code\n\nLogs are the first thing anyone reads during an incident. Write them for that reader: someone under time pressure who does not know your code.\n\n## Where output goes\n\nLibrary code never calls puts; write through the injected logger.\n\nThe command line layer is the only place that prints to standard output, because printing is its job. Everything below it receives a logger in its constructor, defaulting to the application logger, so tests can pass a null logger or a string buffer and assert on the lines written.\n\n## Levels\n\n- debug: details useful only while developing a feature. Off in production.\n- info: one line per meaningful business event, such as an order placed or a job finished.\n- warn: something unexpected that the code handled, such as a retry that succeeded.\n- error: a failure that a person may need to act on. Every error line should be actionable.\n\nDo not log the same failure at several layers. Log it once, where you have the most context, and let the exception carry the details upward.\n\n## Structure\n\nLog lines are structured key and value pairs, not prose sentences. Put the event name first, then the identifiers needed to find the record, then measurements.\n\n```ruby\nlogger.info(event: 'invoice.sent', invoice_id: invoice.id, duration_ms: elapsed)\n```\n\nInclude a request id or job id on every line so a single flow can be followed across services.\n\n## What never goes in a log\n\nNever log passwords, access tokens, full card numbers, session cookies or personal data beyond an internal user id. Filter parameters at the framework level so a new field does not leak by accident. When in doubt, log the length or a hash of a value rather than the value itself.\n\n## Volume\n\nA log line inside a loop over thousands of records will flood the pipeline. Log a summary after the loop instead: how many records were processed, how many were skipped and how long it took.\n\n\n# Ruby Style\n\nThese rules keep Ruby code consistent across the codebase. RuboCop enforces most of them; the rest are checked in review.\n\n## Strings\n\nUse single quotes for Ruby string literals that contain no interpolation.\n\nUse double quotes only when the string interpolates a value or contains an escape sequence such as a newline. Heredocs use the squiggly form so indentation follows the surrounding code.\n\n## Files\n\nEvery Ruby file starts with the magic comment # frozen_string_literal: true.\n\nOne class or module per file, and the file path mirrors the constant path: a class named Billing::InvoiceBuilder lives in billing/invoice_builder.rb. Keep files under three hundred lines; a longer file usually hides a second class.\n\n## Naming\n\n- Methods and variables use snake_case; classes and modules use CamelCase; constants use SCREAMING_SNAKE_CASE.\n- Predicate methods end in a question mark and return true or false, never nil.\n- Methods that mutate their receiver or raise where a sibling would not end in an exclamation mark.\n- Avoid abbreviations except for well-known ones such as id, url and html.\n\n## Methods\n\nKeep methods short: under fifteen lines is the target, thirty is the limit. Prefer keyword arguments once a method takes more than two parameters, and give optional keywords sensible defaults. Return early with guard clauses instead of nesting conditionals.\n\n## Hashes and collections\n\nUse the modern hash syntax with symbol keys for data you build in code. Keep string keys for data parsed from JSON or YAML. Prefer each, map, select and reduce over manual index loops, and prefer the percent literal for word and symbol arrays.\n\n## Comments\n\nWrite comments that explain why, not what. A comment that restates the code will drift out of date; a comment that records a constraint or a surprising decision earns its place. Public classes carry a one-line summary comment above the definition.\n\n## Formatting\n\nTwo spaces for indentation, no tabs, and a maximum line length of one hundred and twenty characters. Leave one blank line between methods. Let the formatter settle layout questions so reviews can focus on behavior.\n",
+          "path": "CLAUDE.local.md",
+          "sections": [
+            {
+              "endLine": 39,
+              "source": "core/communication.md",
+              "startLine": 1
+            },
+            {
+              "endLine": 76,
+              "source": "core/principles.md",
+              "startLine": 40
+            },
+            {
+              "endLine": 111,
+              "source": "bugs/investigation.md",
+              "startLine": 77
+            },
+            {
+              "endLine": 144,
+              "source": "bugs/logs.md",
+              "startLine": 112
+            },
+            {
+              "endLine": 182,
+              "source": "ruby/logging.md",
+              "startLine": 145
+            },
+            {
+              "endLine": 220,
+              "source": "ruby/style.md",
+              "startLine": 183
+            }
+          ]
+        },
+        {
+          "content": "---\nname: bug-report\ndescription: Write the summary of a finished bug investigation for the issue and for support.\n---\n# Bug Report\n\nUse this skill when an investigation is complete and the fix is merged or ready for review.\n\nThe first line of every bug summary is Root cause: followed by one sentence.\n\n## Sections\n\nAfter the first line, write these sections in order, each as a short paragraph or list:\n\n- Impact: who was affected, during which time window, and how many records or requests.\n- Timeline: when the bug was introduced, when it was detected and when the fix shipped.\n- Fix: what changed and the pull request that changed it.\n- Data repair: whether any data had to be corrected, how, and the number of rows touched.\n- Follow-up: issues opened to prevent similar bugs, such as missing tests, alerts or validation.\n\n## Style\n\nWrite for a reader who was not part of the investigation. Use plain language, name the components involved, and avoid blame. Include numbers wherever you have them. Keep the whole summary under three hundred words; link to the investigation notes for detail.\n\n## Audience versions\n\nPost the full summary on the issue. For support, add a two-sentence version at the end that says what customers saw and whether they need to do anything.\n",
+          "path": ".claude/skills/bug-report/SKILL.md",
+          "source": "skills/bug-report.md"
+        },
+        {
+          "content": "---\ndescription: Triage newly reported bugs and decide severity, owner and next step.\n---\n# Triage New Bugs\n\n1. List issues of type bug created since the last triage that have no severity.\n2. For each one, check that it has steps to reproduce, the environment and the observed error. Ask the reporter for anything missing.\n3. Try to reproduce it. Record the result in a comment.\n4. Set the severity: critical for data loss or an outage, high for a broken core flow, medium for a workaround-able problem, low for cosmetic issues.\n5. Assign an owner and add the issue to the current cycle if it is critical or high.\n6. Close duplicates with a link to the original.\n",
+          "path": ".claude/commands/triage.md",
+          "source": "commands/triage.md"
+        }
+      ],
+      "required": [
+        {
+          "by": "ruby/logging.md",
+          "path": "ruby/style.md"
+        }
+      ],
+      "tokens": {
+        "loadAll": 9972,
+        "nativeFloor": 8098,
+        "reductionVsLoadAllPct": 73.2,
+        "rulyTotal": 2677
+      }
+    },
+    {
+      "command": "ruly squash frontend",
+      "description": "Building React user interface features",
+      "listed": [
+        "core/principles.md",
+        "frontend/accessibility.md",
+        "frontend/components.md",
+        "frontend/styling.md",
+        "skills/deploy.md"
+      ],
+      "name": "frontend",
+      "outputs": [
+        {
+          "content": "# Engineering Principles\n\nThese principles apply to every change, in every part of the codebase. When a more specific rule disagrees with one of them, the specific rule wins for its own area.\n\n## Small, reviewable changes\n\nSmall, reviewable changes beat large ones. A change that touches one concern can be read in one sitting, reverted in one step and bisected without guesswork. When a task grows past a few hundred lines of diff, stop and split it: land the refactor first, then the behavior change on top of it.\n\n- One pull request, one purpose. Formatting sweeps and dependency bumps travel alone.\n- Keep the build green on every commit, not only on the last one.\n- Delete dead code in the same change that makes it dead.\n\n## Prefer the simplest design\n\nPrefer the simplest design that solves the problem in front of you. Do not build for requirements nobody has stated. An extra layer of indirection costs every future reader a little time; it has to pay that back with a concrete benefit you can name today.\n\n- Reach for a plain method before a class, and a class before a framework.\n- Duplicate a few lines twice before extracting a shared helper; extract on the third copy.\n- Configuration is code. A new setting needs a default, a test and a reason to exist.\n\n## Make it observable\n\nEvery feature should be observable in production without attaching a debugger. That means structured log lines at the boundaries, metrics for anything with a latency or a failure rate, and error reports that carry enough context to reproduce the problem.\n\n## Leave the campsite cleaner\n\nWhen you touch a file, leave it a little better than you found it: a clearer name, a missing test, a stale comment removed. Keep these improvements small and inside the scope of the change so the reviewer can still see the main point.\n\n## Ask early\n\nIf a requirement is ambiguous, ask before writing code. A two-line question in the issue thread is cheaper than a day of work in the wrong direction. Write down the answer where the next person will find it, usually in the issue itself.\n\n## Automate the second time\n\nThe first time you do a manual task, take notes. The second time, follow the notes and fix what was missing. The third time, script it and check the script in next to the code it serves.\n\n# Accessibility\n\nAccessibility is a requirement, not a polish step. Every feature ships usable with a keyboard and a screen reader.\n\n## Semantics\n\nUse the right element for the job: a button for actions, a link for navigation, a heading hierarchy that matches the page structure, lists for lists. Native elements come with keyboard support and screen reader semantics for free. Reach for ARIA attributes only when no native element fits, and then follow the published authoring practices for that pattern.\n\n## Keyboard\n\n- Every interactive element is reachable with the tab key, in a logical order.\n- Focus is always visible.\n- Dialogs trap focus while open and return it to the trigger when closed.\n- Custom widgets such as menus and tabs support the arrow keys expected for their role.\n\n## Text alternatives\n\nImages that carry meaning have alt text that says what the image shows in context. Decorative images have empty alt text. Icon-only buttons have an accessible label.\n\n## Color and contrast\n\nText meets a contrast ratio of at least 4.5 to 1 against its background, and large text at least 3 to 1. Never use color alone to convey information; pair it with text or an icon.\n\n## Forms\n\nEvery input has a visible label tied to it. Error messages appear next to the field, are announced to screen readers and say how to fix the problem.\n\n## Motion\n\nRespect the reduced motion preference. Animations that move large areas of the screen are disabled when it is set.\n\n## Testing\n\nRun the automated accessibility checker in the component tests, and do a manual keyboard pass on every new screen. Automated checks find roughly a third of problems; the keyboard pass finds many of the rest.\n\n## Language and headings\n\nSet the page language so screen readers pronounce content correctly. Every page has exactly one top-level heading that names the page, and heading levels never skip. Screen reader users navigate by headings, so the outline should read like a table of contents.\n\n\n# React Components\n\nComponents are small, typed and predictable. A component should do one job and be easy to render in isolation.\n\n## Exports\n\nReact components use named exports; never export default.\n\nNamed exports keep import names consistent across the codebase and make renames safe with editor tooling. Each component lives in its own file named after the component, in PascalCase, next to its stylesheet and its test.\n\n## Props\n\n- Type every component's props with an interface named after the component plus Props.\n- Keep props flat and few. More than seven props usually means the component does too much.\n- Pass callbacks named after the event, such as onSelect or onClose, not after what the parent will do.\n- Avoid boolean props that switch between two different layouts; make two components instead.\n\n## State\n\nKeep state as close as possible to where it is used. Lift it only when two siblings need it. Derive values during render instead of copying props into state. Server data comes from the data-fetching layer, not from hand-written effects.\n\n## Effects\n\nUse effects only to synchronize with something outside React: a subscription, a timer, a browser API. Every effect that subscribes also cleans up. If an effect only computes a value from props, it should be a plain calculation during render.\n\n## Composition\n\nPrefer composition with children over configuration objects. A card that accepts a header, body and footer as children is easier to extend than one with twelve props.\n\n## Testing\n\nTest components through what the user sees: text, roles and labels. Avoid asserting on internal state or implementation details such as class names.\n\n## Loading and errors\n\nEvery component that shows remote data handles three states: loading, error and empty. Show a skeleton rather than a spinner for content that has a known shape, and give error states a retry action and a short explanation in plain language.\n\n\n# Styling\n\nStyles should be predictable, local to their component and built from the shared design tokens.\n\n## Design tokens\n\nUse the design tokens for colors, spacing, font sizes, radii and shadows. Never hard-code a hex color or a pixel value that a token already covers. If you need a value that has no token, raise it with the design team rather than inventing one; the token set is how the product stays consistent.\n\n## Scope\n\nEach component's styles live in a module next to the component and apply only to that component. Global styles are limited to the reset, typography defaults and the token definitions. Do not style another component's internals from the outside; add a prop or a variant instead.\n\n## Layout\n\n- Use flexbox and grid for layout, not floats or absolute positioning.\n- Use the spacing scale for margins and gaps, and prefer gap on the parent over margins on children.\n- Design mobile first: base styles target small screens, and media queries add layout for larger ones.\n\n## States\n\nEvery interactive element has visible hover, focus and disabled states. Focus styles are never removed without a replacement that is at least as visible.\n\n## Dark mode\n\nColors come from semantic tokens such as surface, text and border, which switch between light and dark themes. Check every new screen in both themes before requesting review.\n\n## Naming\n\nClass names in style modules describe what the element is, not how it looks: a name like priceLabel survives a redesign, while redBoldText does not.\n\n## Removing styles\n\nWhen a component is deleted, delete its styles in the same change. Unused rules accumulate quietly and make every later change riskier, because nobody knows what still depends on them. Run the unused style check before requesting review.\n",
+          "path": "CLAUDE.local.md",
+          "sections": [
+            {
+              "endLine": 36,
+              "source": "core/principles.md",
+              "startLine": 1
+            },
+            {
+              "endLine": 76,
+              "source": "frontend/accessibility.md",
+              "startLine": 37
+            },
+            {
+              "endLine": 114,
+              "source": "frontend/components.md",
+              "startLine": 77
+            },
+            {
+              "endLine": 147,
+              "source": "frontend/styling.md",
+              "startLine": 115
+            }
+          ]
+        },
+        {
+          "content": "---\nname: deploy\ndescription: Deploy the current main branch to production and verify the release.\n---\n# Deploy\n\nUse this skill to deploy a build that has passed continuous integration on the main branch.\n\n## Before deploying\n\n- Confirm the build for the commit you are deploying is green.\n- Check the team channel for a deploy freeze or an ongoing incident.\n- Read the list of changes since the last deploy and note any migrations or feature flags.\n\n## Deploying\n\nStart the deploy from the pipeline, never from a laptop. Watch the rollout until every instance runs the new version. If the change includes a migration, confirm it finished before the new code takes traffic.\n\n## Verifying\n\nFor fifteen minutes after the rollout, watch the error rate, latency and the key business metrics on the service dashboard. Open the main user flows in the browser and check that they work.\n\n## Rolling back\n\nIf the error rate rises or a key flow breaks, roll back first and investigate second. Post in the team channel when you start and finish a rollback, and open an issue with what you saw.\n",
+          "path": ".claude/skills/deploy/SKILL.md",
+          "source": "skills/deploy.md"
+        }
+      ],
+      "required": [],
+      "tokens": {
+        "loadAll": 9972,
+        "nativeFloor": 8098,
+        "reductionVsLoadAllPct": 83.8,
+        "rulyTotal": 1620
+      }
+    },
+    {
+      "command": "ruly squash pr-review",
+      "description": "Opening and reviewing pull requests",
+      "listed": [
+        "core/principles.md",
+        "review/code-review.md",
+        "review/pull-requests.md",
+        "git/branches.md",
+        "git/commits.md",
+        "security/secrets.md",
+        "skills/release-notes.md",
+        "commands/open-pr.md"
+      ],
+      "name": "pr-review",
+      "outputs": [
+        {
+          "content": "# Engineering Principles\n\nThese principles apply to every change, in every part of the codebase. When a more specific rule disagrees with one of them, the specific rule wins for its own area.\n\n## Small, reviewable changes\n\nSmall, reviewable changes beat large ones. A change that touches one concern can be read in one sitting, reverted in one step and bisected without guesswork. When a task grows past a few hundred lines of diff, stop and split it: land the refactor first, then the behavior change on top of it.\n\n- One pull request, one purpose. Formatting sweeps and dependency bumps travel alone.\n- Keep the build green on every commit, not only on the last one.\n- Delete dead code in the same change that makes it dead.\n\n## Prefer the simplest design\n\nPrefer the simplest design that solves the problem in front of you. Do not build for requirements nobody has stated. An extra layer of indirection costs every future reader a little time; it has to pay that back with a concrete benefit you can name today.\n\n- Reach for a plain method before a class, and a class before a framework.\n- Duplicate a few lines twice before extracting a shared helper; extract on the third copy.\n- Configuration is code. A new setting needs a default, a test and a reason to exist.\n\n## Make it observable\n\nEvery feature should be observable in production without attaching a debugger. That means structured log lines at the boundaries, metrics for anything with a latency or a failure rate, and error reports that carry enough context to reproduce the problem.\n\n## Leave the campsite cleaner\n\nWhen you touch a file, leave it a little better than you found it: a clearer name, a missing test, a stale comment removed. Keep these improvements small and inside the scope of the change so the reviewer can still see the main point.\n\n## Ask early\n\nIf a requirement is ambiguous, ask before writing code. A two-line question in the issue thread is cheaper than a day of work in the wrong direction. Write down the answer where the next person will find it, usually in the issue itself.\n\n## Automate the second time\n\nThe first time you do a manual task, take notes. The second time, follow the notes and fix what was missing. The third time, script it and check the script in next to the code it serves.\n\n# Code Review\n\nReview is how the team shares knowledge and catches problems early. It is not a gate to pass or a contest to win.\n\n## What to look for\n\nRead the description first, then the tests, then the code. Ask whether the change does what it says, whether it is tested at the right level, and whether the next person will understand it.\n\n- Correctness: edge cases, error handling, concurrency, data migrations.\n- Design: does the change fit the existing structure, or fight it?\n- Security: input validation, authorization checks, secrets, logging of personal data.\n- Operability: logs, metrics and alerts for new behavior; a rollback plan for risky changes.\n- Readability: names, comments that explain why, size of methods and classes.\n\n## Writing comments\n\nBe specific and kind. Explain the reason behind a request, and suggest an alternative when you can. Label comments by weight so the author knows what blocks the merge:\n\n- blocking: must change before merge.\n- suggestion: worth considering, the author decides.\n- nit: trivial style point, fine to ignore.\n- question: you want to understand, not necessarily change anything.\n\nPraise what is good. A short \"nice simplification\" tells the author what to keep doing.\n\n## Response time\n\nStart a review within one working day of being asked. If you cannot, say so and suggest another reviewer. Large pull requests can be reviewed in passes; post what you have so the author can start on it.\n\n## Approving\n\nApprove when the remaining comments are suggestions and nits. Do not hold an approval hostage to unrelated improvements; ask for a follow-up issue instead. If you approve with blocking comments outstanding, you are trusting the author to address them before merging, so say so explicitly.\n\n## Disagreements\n\nWhen author and reviewer disagree after two rounds, move the discussion to a short call or bring in a third person. Record the outcome in the pull request.\n\n## Reviewing tests\n\nRead the tests as carefully as the code. Check that a test would fail if the behavior broke, that it covers the error paths and edge cases named in the description, and that it does not depend on timing or order. A test that only exercises the happy path gives false confidence.\n\n\n# Pull Requests\n\nA pull request is a request for someone else's time. Make it easy to say yes.\n\n## Before opening\n\n- Rebase onto the latest main branch and make sure the build passes locally.\n- Read your own diff top to bottom as if you were the reviewer. Remove debugging output, commented-out code and unrelated changes.\n- Keep the diff under four hundred changed lines where you can. Split larger work into a stack of smaller pull requests.\n\n## Title and description\n\nThe title follows the same format as a commit subject. The description answers three questions: what changed, why it changed and how it was tested. Link the issue. For user-facing changes, include a screenshot or a short recording of the before and after.\n\nPoint the reviewer to the riskiest part of the change and to anything you are unsure about. A sentence such as \"the retry logic in the payment client is the part I would like a second opinion on\" focuses the review where it matters.\n\n## Draft pull requests\n\nOpen a draft early when you want feedback on direction rather than details. Say in the description what kind of feedback you want. Mark it ready for review only when it is complete.\n\n## During review\n\nRespond to every comment, either with a change or with a short explanation. Resolve a conversation only after the reviewer agrees or after you have made the requested change. Push follow-up commits rather than force-pushing, so the reviewer can see what changed.\n\n## Merging\n\nThe author merges, after approval and a green build. If the main branch moved and the merge is not trivial, rebase and let the build run again. Check the deployment after merge and watch the error tracker for the first hour.\n\n## Stacked pull requests\n\nWhen a change depends on another open pull request, base it on that branch and say so at the top of the description. Merge the stack from the bottom up, and rebase the remaining branches after each merge.\n\n# Commit Messages\n\nThe commit log is the long-term memory of the codebase. Write messages for the person who runs blame on a confusing line two years from now.\n\n## Subject line\n\nCommit subjects follow type(scope): summary, in lower case, at most 72 characters.\n\nThe type is one of feat, fix, refactor, perf, test, docs, chore or ci. The scope names the component touched, such as billing or auth. The summary is written in the imperative mood, as if completing the sentence \"this commit will\", and has no trailing period.\n\n## Body\n\nLeave one blank line after the subject, then explain why the change was needed and what it does at a high level. The diff already shows how. Wrap the body at seventy-two characters. Reference the issue key on its own line at the end.\n\n- Explain the problem before the solution.\n- Mention alternatives you rejected if a reviewer is likely to suggest them.\n- Call out anything risky: a migration, a changed default, a removed endpoint.\n\n## Atomic commits\n\nEach commit should build and pass tests on its own, so bisecting works. Separate mechanical changes such as renames and formatting from behavior changes. If you need the word \"and\" in the summary, consider two commits.\n\n## Rewriting history\n\nRewrite your own branch freely before review to tell a clean story: squash fixups, reorder, split. Never rewrite history that others have pulled, and never force-push the main branch. After review starts, add new commits rather than amending, so reviewers can see what changed since their last pass.\n\n## Co-authors\n\nWhen you pair or take over someone else's work, credit them with a co-author trailer at the end of the message.\n\n## Generated files\n\nCommit generated files only when the build cannot produce them, and then in a separate commit whose subject says they are generated. Lock files are committed together with the manifest change that produced them, so the two never drift apart.\n\n# Branches\n\nBranches are short-lived. A branch that lives longer than a few days drifts away from the main branch and becomes expensive to merge.\n\n## Naming\n\nBranch names are lower case, use hyphens between words and start with the issue key, followed by a short description: an issue key, a hyphen, then two to five words. Avoid personal prefixes; the branch belongs to the change, not to the author.\n\n## Lifecycle\n\n- Branch from an up-to-date main branch.\n- Push early, even before the work is finished, so the work is backed up and visible.\n- Rebase onto the main branch at least once a day while the branch is open.\n- Delete the branch after it is merged.\n\n## Merging\n\nMerge through a pull request, never by pushing directly to the main branch. The main branch is protected: it requires a passing build and at least one approving review. Use squash merging for branches whose intermediate commits do not tell a useful story, and a regular merge when they do.\n\n## Release branches\n\nRelease branches are cut from the main branch when a release is frozen. Only fixes go onto a release branch, and every fix lands on the main branch first and is then cherry-picked. Tag each release with its version number.\n\n## Conflicts\n\nResolve conflicts on your branch, not in the merge commit on the main branch. When a conflict touches code you do not own, ask its author to look at your resolution before merging.\n\n## Long-running work\n\nWhen a feature takes weeks, keep merging small pieces to the main branch behind a feature flag instead of keeping a long-lived branch. The flag is removed in a follow-up once the feature is fully released.\n\n## Cleaning up\n\nOnce a month, list remote branches that have not been updated in thirty days. Ask their authors whether they are still needed, and delete the ones that are not. A short branch list makes it easy to see what is actually in flight.\n\n# Secrets\n\nSecrets are credentials that grant access: passwords, API tokens, private keys, signing keys and database connection strings. Treat every one as if it were already leaked the moment it appears somewhere it should not.\n\n## Storage\n\nSecrets live in the secrets manager and reach the application through environment variables at runtime. Never commit a secret to the repository, not even to a private branch, a test file or a commented-out line. Example configuration files use obvious placeholders.\n\n## Detection\n\nThe repository runs a secret scanner on every push. When it flags a value, assume the value is real until proven otherwise. A false positive is cheap to dismiss; a missed key is not.\n\n## If a secret leaks\n\n1. Revoke or rotate the secret immediately. Removing it from the repository is not enough, because history and forks keep a copy.\n2. Check the provider's audit log for use of the secret since it leaked.\n3. Open a security issue describing what leaked, when, for how long and what access it granted.\n4. Remove the secret from the code and replace it with a reference to the secrets manager.\n\n## Least privilege\n\nEach service gets its own credentials with only the permissions it needs. Shared credentials make it impossible to tell which service did what, and impossible to rotate one without touching all of them.\n\n## Rotation\n\nRotate secrets on a schedule and whenever someone with access leaves the team. Design services to pick up a new secret without a redeploy where possible.\n\n## Logs and errors\n\nNever print secrets in logs, error messages, exception reports or test output. Filter known secret fields at the logging layer, and review new log lines for values that could contain credentials.\n\n## Local development\n\nDevelopers use their own scoped credentials for local work, never production credentials. Local environment files are listed in the ignore file and are never shared in chat. When a new secret is needed locally, add a placeholder to the example file and document where to request the real value.\n",
+          "path": "CLAUDE.local.md",
+          "sections": [
+            {
+              "endLine": 36,
+              "source": "core/principles.md",
+              "startLine": 1
+            },
+            {
+              "endLine": 78,
+              "source": "review/code-review.md",
+              "startLine": 37
+            },
+            {
+              "endLine": 110,
+              "source": "review/pull-requests.md",
+              "startLine": 79
+            },
+            {
+              "endLine": 144,
+              "source": "git/commits.md",
+              "startLine": 111
+            },
+            {
+              "endLine": 179,
+              "source": "git/branches.md",
+              "startLine": 145
+            },
+            {
+              "endLine": 213,
+              "source": "security/secrets.md",
+              "startLine": 180
+            }
+          ]
+        },
+        {
+          "content": "---\nname: release-notes\ndescription: Draft release notes for a tagged version from its merged pull requests.\n---\n# Release Notes\n\nUse this skill when a release is tagged and the notes need to be written.\n\n## Gathering changes\n\nList the pull requests merged since the previous tag. Group them by type using their commit subjects: features, fixes, performance, and everything else. Drop pure refactors, test changes and chores unless they affect users or operators.\n\n## Writing entries\n\nEach entry is one line that describes the change from the user's point of view, followed by the pull request number. Write \"Invoices can now be exported as spreadsheets\" rather than \"add export service\".\n\n- Breaking changes go first, under their own heading, with migration steps.\n- Security fixes are listed without exploit details.\n- Credit external contributors by handle.\n\n## Review\n\nAsk the release owner to review the notes before publishing. Check that every breaking change has upgrade instructions and that version numbers and dates are correct.\n",
+          "path": ".claude/skills/release-notes/SKILL.md",
+          "source": "skills/release-notes.md"
+        },
+        {
+          "content": "---\ndescription: Open a pull request for the current branch with a complete description.\n---\n# Open a Pull Request\n\n1. Confirm the branch is rebased on the latest main branch and the build passes locally.\n2. Review the full diff and remove debugging output and unrelated changes.\n3. Write the title in the commit subject format.\n4. Write the description: what changed, why, how it was tested, and the riskiest part for the reviewer to focus on.\n5. Link the issue and request a reviewer who knows the affected code.\n6. Move the issue to in review.\n",
+          "path": ".claude/commands/open-pr.md",
+          "source": "commands/open-pr.md"
+        }
+      ],
+      "required": [],
+      "tokens": {
+        "loadAll": 9972,
+        "nativeFloor": 8098,
+        "reductionVsLoadAllPct": 74.3,
+        "rulyTotal": 2562
+      }
+    },
+    {
+      "command": "ruly squash ruby-feature",
+      "description": "Building a Ruby feature end to end",
+      "listed": [
+        "core/principles.md",
+        "ruby/errors.md",
+        "ruby/logging.md",
+        "ruby/performance.md",
+        "ruby/style.md",
+        "database/migrations.md",
+        "security/input-validation.md",
+        "skills/write-adr.md"
+      ],
+      "name": "ruby-feature",
+      "outputs": [
+        {
+          "content": "# Engineering Principles\n\nThese principles apply to every change, in every part of the codebase. When a more specific rule disagrees with one of them, the specific rule wins for its own area.\n\n## Small, reviewable changes\n\nSmall, reviewable changes beat large ones. A change that touches one concern can be read in one sitting, reverted in one step and bisected without guesswork. When a task grows past a few hundred lines of diff, stop and split it: land the refactor first, then the behavior change on top of it.\n\n- One pull request, one purpose. Formatting sweeps and dependency bumps travel alone.\n- Keep the build green on every commit, not only on the last one.\n- Delete dead code in the same change that makes it dead.\n\n## Prefer the simplest design\n\nPrefer the simplest design that solves the problem in front of you. Do not build for requirements nobody has stated. An extra layer of indirection costs every future reader a little time; it has to pay that back with a concrete benefit you can name today.\n\n- Reach for a plain method before a class, and a class before a framework.\n- Duplicate a few lines twice before extracting a shared helper; extract on the third copy.\n- Configuration is code. A new setting needs a default, a test and a reason to exist.\n\n## Make it observable\n\nEvery feature should be observable in production without attaching a debugger. That means structured log lines at the boundaries, metrics for anything with a latency or a failure rate, and error reports that carry enough context to reproduce the problem.\n\n## Leave the campsite cleaner\n\nWhen you touch a file, leave it a little better than you found it: a clearer name, a missing test, a stale comment removed. Keep these improvements small and inside the scope of the change so the reviewer can still see the main point.\n\n## Ask early\n\nIf a requirement is ambiguous, ask before writing code. A two-line question in the issue thread is cheaper than a day of work in the wrong direction. Write down the answer where the next person will find it, usually in the issue itself.\n\n## Automate the second time\n\nThe first time you do a manual task, take notes. The second time, follow the notes and fix what was missing. The third time, script it and check the script in next to the code it serves.\n\n# Error Handling in Ruby\n\nErrors are part of the interface of every method. Decide deliberately which failures a caller should handle and which should stop the program.\n\n## Raise specific errors\n\nDefine an error hierarchy per component: a base class that inherits from StandardError and specific subclasses for each failure a caller might want to treat differently. Raise with a message that names the input that failed and what was expected.\n\n```ruby\nmodule Billing\n  class Error < StandardError; end\n  class InvalidAmount < Error; end\nend\n```\n\nNever raise a bare string, and never raise Exception or rescue it. Rescuing Exception swallows interrupts and exit signals.\n\n## Rescue narrowly\n\nRescue the most specific error you can handle, as close as possible to the call that raised it. A rescue block should either recover fully, translate the error into one that fits the caller's abstraction, or add context and re-raise. A rescue that only logs and continues hides bugs.\n\n- Keep the begin block small so it is obvious which call can fail.\n- Do not use exceptions for ordinary control flow such as a missing record that is expected half the time; return nil or a result object instead.\n- When translating an error, pass the original as the cause so the backtrace survives.\n\n## Retries\n\nRetry only operations that are safe to repeat, such as reads and idempotent writes. Use a bounded number of attempts with exponential backoff and jitter, and log each retry at warn level. After the final attempt, raise the original error.\n\n## External calls\n\nEvery call to another service has a timeout. A missing timeout turns a slow dependency into an outage of your own. Wrap client errors from third-party libraries in your component's error classes at the boundary so the rest of the code does not depend on the library's exception names.\n\n## Background jobs\n\nA job that fails should fail loudly and be safe to run again. Make jobs idempotent, record progress so a retry can resume, and send permanent failures to a dead-letter queue that someone reviews every week.\n\n## Ensuring cleanup\n\nUse ensure for cleanup that must happen whether or not an error occurred: closing files, releasing locks, deleting temporary records. Prefer block forms such as File.open with a block, which handle cleanup for you.\n\n\n# Logging in Ruby Code\n\nLogs are the first thing anyone reads during an incident. Write them for that reader: someone under time pressure who does not know your code.\n\n## Where output goes\n\nLibrary code never calls puts; write through the injected logger.\n\nThe command line layer is the only place that prints to standard output, because printing is its job. Everything below it receives a logger in its constructor, defaulting to the application logger, so tests can pass a null logger or a string buffer and assert on the lines written.\n\n## Levels\n\n- debug: details useful only while developing a feature. Off in production.\n- info: one line per meaningful business event, such as an order placed or a job finished.\n- warn: something unexpected that the code handled, such as a retry that succeeded.\n- error: a failure that a person may need to act on. Every error line should be actionable.\n\nDo not log the same failure at several layers. Log it once, where you have the most context, and let the exception carry the details upward.\n\n## Structure\n\nLog lines are structured key and value pairs, not prose sentences. Put the event name first, then the identifiers needed to find the record, then measurements.\n\n```ruby\nlogger.info(event: 'invoice.sent', invoice_id: invoice.id, duration_ms: elapsed)\n```\n\nInclude a request id or job id on every line so a single flow can be followed across services.\n\n## What never goes in a log\n\nNever log passwords, access tokens, full card numbers, session cookies or personal data beyond an internal user id. Filter parameters at the framework level so a new field does not leak by accident. When in doubt, log the length or a hash of a value rather than the value itself.\n\n## Volume\n\nA log line inside a loop over thousands of records will flood the pipeline. Log a summary after the loop instead: how many records were processed, how many were skipped and how long it took.\n\n\n# Ruby Style\n\nThese rules keep Ruby code consistent across the codebase. RuboCop enforces most of them; the rest are checked in review.\n\n## Strings\n\nUse single quotes for Ruby string literals that contain no interpolation.\n\nUse double quotes only when the string interpolates a value or contains an escape sequence such as a newline. Heredocs use the squiggly form so indentation follows the surrounding code.\n\n## Files\n\nEvery Ruby file starts with the magic comment # frozen_string_literal: true.\n\nOne class or module per file, and the file path mirrors the constant path: a class named Billing::InvoiceBuilder lives in billing/invoice_builder.rb. Keep files under three hundred lines; a longer file usually hides a second class.\n\n## Naming\n\n- Methods and variables use snake_case; classes and modules use CamelCase; constants use SCREAMING_SNAKE_CASE.\n- Predicate methods end in a question mark and return true or false, never nil.\n- Methods that mutate their receiver or raise where a sibling would not end in an exclamation mark.\n- Avoid abbreviations except for well-known ones such as id, url and html.\n\n## Methods\n\nKeep methods short: under fifteen lines is the target, thirty is the limit. Prefer keyword arguments once a method takes more than two parameters, and give optional keywords sensible defaults. Return early with guard clauses instead of nesting conditionals.\n\n## Hashes and collections\n\nUse the modern hash syntax with symbol keys for data you build in code. Keep string keys for data parsed from JSON or YAML. Prefer each, map, select and reduce over manual index loops, and prefer the percent literal for word and symbol arrays.\n\n## Comments\n\nWrite comments that explain why, not what. A comment that restates the code will drift out of date; a comment that records a constraint or a surprising decision earns its place. Public classes carry a one-line summary comment above the definition.\n\n## Formatting\n\nTwo spaces for indentation, no tabs, and a maximum line length of one hundred and twenty characters. Leave one blank line between methods. Let the formatter settle layout questions so reviews can focus on behavior.\n\n# Ruby Performance\n\nMeasure before optimizing. Most slow code is slow because of input and output, not because of Ruby itself, so look at queries and network calls first.\n\n## Measure\n\nUse a profiler or a simple benchmark before and after a change, and put both numbers in the pull request description. An optimization without a measurement is a guess, and guesses add complexity that someone has to maintain.\n\n- For a single method, a benchmark that runs it many thousands of times gives a stable number.\n- For a request, use the timing breakdown from the application monitoring tool.\n- For memory, compare object allocation counts rather than process size.\n\n## Database access\n\nThe most common performance problem is the N plus one query: loading a list and then querying once per item. Preload associations you know you will touch, and add a test that counts queries for endpoints that render lists.\n\nSelect only the columns you need for large tables, and paginate anything that can grow without bound.\n\n## Allocation\n\nAvoid building large intermediate arrays when a lazy enumerator or a single pass will do. Frozen string literals already avoid one allocation per literal; keep them on. Prefer each_with_object or sum over map followed by a reduction when the intermediate array is large.\n\n## Caching\n\nCache the result of expensive pure computations and slow remote reads, and always decide up front how the cache is invalidated. A cache with no invalidation story is a bug report waiting to be filed. Include a version segment in cache keys so a deploy can retire old entries.\n\n## Background work\n\nMove work that the user does not need to wait for into a background job: sending email, generating exports, calling slow third-party services. Keep the request path for work that decides the response.\n\n## Concurrency\n\nReach for threads only around input and output, never for CPU-bound Ruby code. Share no mutable state between threads without a lock, and prefer a thread-safe queue over hand-rolled synchronization.\n\n## Regressions\n\nAdd a performance budget for the endpoints that matter most, and fail the build when a change pushes them past it. A budget turns a slow decline over many releases into a single visible failure on the change that caused it.\n\n\n# Database Migrations\n\nMigrations change production data structures while the application is running. Write them so that a deploy never needs downtime and a rollback is always possible.\n\n## Reversibility\n\nEvery migration defines up and down methods; never define change.\n\nExplicit up and down methods make the rollback path visible in review. A migration whose down method cannot restore the previous state raises an irreversible migration error with a message explaining why, and the pull request says so.\n\n## Safe changes\n\n- Add columns as nullable, or with a default the database can apply without rewriting the table.\n- Add indexes concurrently on large tables so writes are not blocked.\n- Never rename or drop a column in one step. Add the new column, backfill, switch the code, then remove the old column in a later release.\n- Keep schema changes and data backfills in separate migrations.\n\n## Backfills\n\nBackfill large tables in batches from a background job or a script, not inside the migration. Each batch is small enough to finish in a few seconds, and the job can resume after a failure. Log progress so the operator can see how far it got.\n\n## Locks\n\nSet a lock timeout on migrations that alter busy tables, so a migration waiting for a lock fails fast instead of queueing every other query behind it.\n\n## Review\n\nEvery migration is reviewed by someone who knows the table's size and traffic. The pull request states the expected runtime on production data and whether the change is safe to run while the previous version of the application is still serving requests.\n\n## Testing\n\nRun the migration up, down and up again locally before opening the pull request. A migration that cannot be rolled back on a laptop will not roll back in production.\n\n## Constraints\n\nAdd foreign keys and not-null constraints for new columns once the data allows it. Add check constraints in two steps on large tables: first create them without validating existing rows, then validate in a separate migration so the long scan does not hold a strict lock.\n\n# Input Validation\n\nAll input from outside the process is untrusted: request parameters, headers, uploaded files, webhook payloads, messages from queues and data read back from third-party services.\n\n## Validate at the boundary\n\nValidate input where it enters the system, before it reaches business logic. Check type, length, format and range, and reject anything that does not match with a clear error message. Allow-lists beat deny-lists: describe what valid input looks like rather than trying to enumerate every bad value.\n\n- Use strong parameter filtering so only expected fields reach the model.\n- Parse numbers, dates and identifiers into typed values once, at the boundary.\n- Limit the size of request bodies, uploaded files and collection parameters.\n\n## Injection\n\nNever build SQL, shell commands, file paths or HTML by concatenating untrusted input. Use bound parameters for queries, argument arrays instead of shell strings for subprocesses, and the template engine's escaping for HTML. When a user-supplied value names a file, resolve the path and check that it stays inside the expected directory.\n\n## Authorization is not validation\n\nValidating that an id is well formed does not mean the caller may access the record. Check ownership or permissions for every record loaded from a user-supplied identifier.\n\n## Files\n\nCheck uploaded files by content, not by extension. Store them outside the web root with generated names, and scan them before processing.\n\n## Errors\n\nValidation errors tell the user what to fix without revealing internals. Do not echo raw input back in error pages without escaping it, and never include stack traces in responses.\n\n## Webhooks\n\nVerify the signature of every incoming webhook before reading its payload, and reject requests with old timestamps to prevent replay.\n\n## Redirects\n\nNever redirect to a URL taken directly from a request parameter. Accept only relative paths or a known list of hosts, and fall back to the home page when the value does not match. Open redirects make phishing links look trustworthy.\n",
+          "path": "CLAUDE.local.md",
+          "sections": [
+            {
+              "endLine": 36,
+              "source": "core/principles.md",
+              "startLine": 1
+            },
+            {
+              "endLine": 78,
+              "source": "ruby/errors.md",
+              "startLine": 37
+            },
+            {
+              "endLine": 116,
+              "source": "ruby/logging.md",
+              "startLine": 79
+            },
+            {
+              "endLine": 155,
+              "source": "ruby/style.md",
+              "startLine": 117
+            },
+            {
+              "endLine": 194,
+              "source": "ruby/performance.md",
+              "startLine": 156
+            },
+            {
+              "endLine": 231,
+              "source": "database/migrations.md",
+              "startLine": 195
+            },
+            {
+              "endLine": 266,
+              "source": "security/input-validation.md",
+              "startLine": 232
+            }
+          ]
+        },
+        {
+          "content": "---\nname: write-adr\ndescription: Write an architecture decision record for a design choice the team has made.\n---\n# Write an ADR\n\nUse this skill when the team makes a decision that is expensive to reverse: a new dependency, a data model change, a new service boundary or a change in how components communicate.\n\n## Location and naming\n\nEach record is a markdown file under docs/adr/, numbered in sequence with a short hyphenated title, for example docs/adr/0042-use-event-queue-for-billing.md. Records are never deleted; a reversed decision gets a new record that supersedes the old one.\n\n## Sections\n\n- Status: proposed, accepted, superseded or rejected, with the date.\n- Context: the problem and the forces at play, including constraints and what happens if nothing changes.\n- Options: the alternatives considered, each with its main benefits and costs.\n- Decision: the option chosen, stated in one or two sentences.\n- Consequences: what becomes easier, what becomes harder and what follow-up work is needed.\n\n## Process\n\nOpen the record as a pull request with status proposed. Discussion happens in the review. Once accepted, update the status and merge. Link the record from the issues and pull requests that implement it.\n",
+          "path": ".claude/skills/write-adr/SKILL.md",
+          "source": "skills/write-adr.md"
+        }
+      ],
+      "required": [],
+      "tokens": {
+        "loadAll": 9972,
+        "nativeFloor": 8098,
+        "reductionVsLoadAllPct": 69.8,
+        "rulyTotal": 3015
+      }
+    },
+    {
+      "command": "ruly squash testing",
+      "description": "Writing and fixing automated tests",
+      "listed": [
+        "core/principles.md",
+        "testing/factories.md",
+        "testing/flaky-tests.md",
+        "testing/rspec.md",
+        "ruby/style.md"
+      ],
+      "name": "testing",
+      "outputs": [
+        {
+          "content": "# Engineering Principles\n\nThese principles apply to every change, in every part of the codebase. When a more specific rule disagrees with one of them, the specific rule wins for its own area.\n\n## Small, reviewable changes\n\nSmall, reviewable changes beat large ones. A change that touches one concern can be read in one sitting, reverted in one step and bisected without guesswork. When a task grows past a few hundred lines of diff, stop and split it: land the refactor first, then the behavior change on top of it.\n\n- One pull request, one purpose. Formatting sweeps and dependency bumps travel alone.\n- Keep the build green on every commit, not only on the last one.\n- Delete dead code in the same change that makes it dead.\n\n## Prefer the simplest design\n\nPrefer the simplest design that solves the problem in front of you. Do not build for requirements nobody has stated. An extra layer of indirection costs every future reader a little time; it has to pay that back with a concrete benefit you can name today.\n\n- Reach for a plain method before a class, and a class before a framework.\n- Duplicate a few lines twice before extracting a shared helper; extract on the third copy.\n- Configuration is code. A new setting needs a default, a test and a reason to exist.\n\n## Make it observable\n\nEvery feature should be observable in production without attaching a debugger. That means structured log lines at the boundaries, metrics for anything with a latency or a failure rate, and error reports that carry enough context to reproduce the problem.\n\n## Leave the campsite cleaner\n\nWhen you touch a file, leave it a little better than you found it: a clearer name, a missing test, a stale comment removed. Keep these improvements small and inside the scope of the change so the reviewer can still see the main point.\n\n## Ask early\n\nIf a requirement is ambiguous, ask before writing code. A two-line question in the issue thread is cheaper than a day of work in the wrong direction. Write down the answer where the next person will find it, usually in the issue itself.\n\n## Automate the second time\n\nThe first time you do a manual task, take notes. The second time, follow the notes and fix what was missing. The third time, script it and check the script in next to the code it serves.\n\n\n# Test Factories\n\nFactories build valid objects for tests with as little setup as possible. A factory that needs ten overrides in every spec is not doing its job.\n\n## Minimal defaults\n\nEach factory defines only the attributes required for a valid record. Optional attributes stay nil unless a trait sets them. Use sequences for unique fields such as email addresses and slugs so parallel tests do not collide.\n\n- Name the factory after the model, in singular snake_case.\n- Put each factory in its own file named after the model.\n- Keep default values obviously fake, such as an example dot test email domain.\n\n## Traits\n\nUse traits for meaningful variations: a published post, an expired subscription, an admin user. Name traits after the state they represent, not after the attributes they set. Combine traits in specs instead of defining new factories for every combination.\n\n## Associations\n\nPrefer build strategies that do not save associated records unless the test needs them in the database. Deep association chains slow the suite and hide what the test actually depends on. When a test needs a specific parent, pass it in explicitly.\n\n## Callbacks\n\nUse after build or after create callbacks sparingly, only to establish invariants every instance needs. Callbacks that create extra records surprise readers and make tests slower than they look.\n\n## Linting\n\nRun the factory linter in continuous integration so a factory that no longer produces a valid record fails fast, with a clear message, instead of breaking dozens of unrelated specs.\n\n## Data that looks real\n\nFactory data should look plausible but never be real. Do not copy names, addresses or email addresses from production, even for a single test. Use the fake data generator with a fixed seed so failures are reproducible.\n\n# Flaky Tests\n\nA flaky test passes and fails on the same code. Flaky tests train the team to ignore red builds, which is worse than having no test at all.\n\n## Policy\n\nWhen a test fails in continuous integration and passes on retry, treat it as a bug, not as bad luck. Open an issue with the failing build link, the seed and the error text. If the fix is not obvious within a day, quarantine the test with a tag that skips it and links the issue, so the main branch stays trustworthy.\n\nQuarantined tests are reviewed every week. A test that stays quarantined for a month is either fixed or deleted, with a note explaining what coverage was lost.\n\n## Common causes\n\n- Order dependence: a test relies on state left behind by another test. Run the suite with a random seed and use the reported seed to reproduce.\n- Time: a test assumes the current date, a time zone or that two timestamps differ. Freeze time explicitly.\n- Asynchronous work: a test checks for a result before a background job or a browser action finished. Wait for a specific condition with a timeout instead of sleeping.\n- Shared external resources: a test talks to a real service, a shared cache or a fixed port. Stub it or give each process its own resource.\n- Unordered collections: a test compares a list whose order the database does not guarantee. Sort before comparing or match without order.\n\n## Reproducing\n\nRun the failing file in a loop until it fails, with the same seed as the failing build. Increase parallelism to surface races. Once you can reproduce it, the fix is usually small; write it up in the issue so the pattern is easier to spot next time.\n\n## Prevention\n\nReview new tests for the causes above. A reviewer who sees a sleep call, a hard-coded date or a dependency on test order should ask for a change before merging.\n\n## Retries in the pipeline\n\nAutomatic retries in the pipeline hide flakiness instead of fixing it. If the pipeline retries failed tests, it must also report every test that needed a retry, and those reports feed the weekly quarantine review.\n\n\n# RSpec Conventions\n\nSpecs are executable documentation. A reader should understand what a class does from its spec without opening the class.\n\n## Expectations\n\nWrite RSpec expectations with expect(...); never use the should syntax.\n\nUse the matcher that states intent most directly: eq for values, be for identity and predicates, include for collections, raise_error with a class and a message pattern for failures. Avoid comparing whole serialized structures when only one field matters.\n\n## Structure\n\n- One top-level describe per file, naming the class under test.\n- Nested describe blocks name a method: a hash sign for instance methods, a dot for class methods.\n- Context blocks start with when, with or without and describe one condition.\n- Example descriptions read as a sentence about behavior, never \"works\" or \"is correct\".\n\n## Setup\n\nUse let for data an example reads, and let! only when the record must exist before the example runs. Keep setup close to the examples that need it; a before block at the top of a long file is hard to connect to the example that depends on it. Prefer factories over fixtures, and build rather than create when the database is not needed.\n\n## Isolation\n\nEvery example runs alone and in any order. Do not share state through class variables, globals or files on disk. Stub time with the time helpers rather than sleeping. Stub network calls at the HTTP layer so a spec never reaches a real service.\n\n## Doubles\n\nUse verified doubles so a stub fails when the real method is renamed. Stub collaborators at the boundary of the unit under test, not the unit itself. If a spec needs more than three stubs to run, the class probably has too many dependencies.\n\n## Speed\n\nThe whole unit suite should run in under a minute on a laptop. Tag slow integration specs so they can be skipped locally and run in continuous integration. When a spec file is slow, look for records created that the examples never read.\n\n\n# Ruby Style\n\nThese rules keep Ruby code consistent across the codebase. RuboCop enforces most of them; the rest are checked in review.\n\n## Strings\n\nUse single quotes for Ruby string literals that contain no interpolation.\n\nUse double quotes only when the string interpolates a value or contains an escape sequence such as a newline. Heredocs use the squiggly form so indentation follows the surrounding code.\n\n## Files\n\nEvery Ruby file starts with the magic comment # frozen_string_literal: true.\n\nOne class or module per file, and the file path mirrors the constant path: a class named Billing::InvoiceBuilder lives in billing/invoice_builder.rb. Keep files under three hundred lines; a longer file usually hides a second class.\n\n## Naming\n\n- Methods and variables use snake_case; classes and modules use CamelCase; constants use SCREAMING_SNAKE_CASE.\n- Predicate methods end in a question mark and return true or false, never nil.\n- Methods that mutate their receiver or raise where a sibling would not end in an exclamation mark.\n- Avoid abbreviations except for well-known ones such as id, url and html.\n\n## Methods\n\nKeep methods short: under fifteen lines is the target, thirty is the limit. Prefer keyword arguments once a method takes more than two parameters, and give optional keywords sensible defaults. Return early with guard clauses instead of nesting conditionals.\n\n## Hashes and collections\n\nUse the modern hash syntax with symbol keys for data you build in code. Keep string keys for data parsed from JSON or YAML. Prefer each, map, select and reduce over manual index loops, and prefer the percent literal for word and symbol arrays.\n\n## Comments\n\nWrite comments that explain why, not what. A comment that restates the code will drift out of date; a comment that records a constraint or a surprising decision earns its place. Public classes carry a one-line summary comment above the definition.\n\n## Formatting\n\nTwo spaces for indentation, no tabs, and a maximum line length of one hundred and twenty characters. Leave one blank line between methods. Let the formatter settle layout questions so reviews can focus on behavior.\n",
+          "path": "CLAUDE.local.md",
+          "sections": [
+            {
+              "endLine": 37,
+              "source": "core/principles.md",
+              "startLine": 1
+            },
+            {
+              "endLine": 69,
+              "source": "testing/factories.md",
+              "startLine": 38
+            },
+            {
+              "endLine": 100,
+              "source": "testing/flaky-tests.md",
+              "startLine": 70
+            },
+            {
+              "endLine": 134,
+              "source": "testing/rspec.md",
+              "startLine": 101
+            },
+            {
+              "endLine": 172,
+              "source": "ruby/style.md",
+              "startLine": 135
+            }
+          ]
+        }
+      ],
+      "required": [],
+      "tokens": {
+        "loadAll": 9972,
+        "nativeFloor": 8098,
+        "reductionVsLoadAllPct": 79.1,
+        "rulyTotal": 2085
+      }
+    }
+  ]
+}
