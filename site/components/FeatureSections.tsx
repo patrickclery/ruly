@@ -236,7 +236,7 @@ export function ChecksSection({ triggered }: { triggered: string[] }) {
           </dl>
           {triggered.length === 0 ? (
             <p className="mt-4 text-sm text-muted">
-              None of the squashes on this page triggered either check, so there is no real message to show here.
+              None of the squashes on this page triggered either check.
             </p>
           ) : (
             <p className="mt-4 text-sm text-muted">Triggered by: {triggered.join(", ")}</p>
