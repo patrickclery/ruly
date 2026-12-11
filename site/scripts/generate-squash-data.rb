@@ -31,12 +31,35 @@ class SquashDataGenerator
   CLIENT_NAME = Regexp.new(%w[krow elxa].map(&:reverse).join('[ _.-]?'), Regexp::IGNORECASE)
   SKILL_OUTPUT = %r{\A\.claude/skills/([^/]+)/SKILL\.md\z}
   COMMAND_OUTPUT = %r{\A\.claude/commands/(.+)\z}
+  AGENT_OUTPUT = %r{\A\.claude/agents/[^/]+\.md\z}
+  LAST_GENERATED = /^\*Last generated: [^*\n]+\*\n/
+  PLUGIN_MANIFEST = 'ruly-plugin-bug/.claude-plugin/plugin.json'
+  # Headers the post-squash checks print (lib/ruly/checks/).
+  CHECK_HEADERS = ['Ambiguous markdown link references detected', 'Skill requires optimization suggestion'].freeze
+  TARGET_NOTICES = ['skips Claude-only parts', 'cannot carry always-on instructions'].freeze
+  TARGET_RECIPE = 'bug'
+  # The fixture recipes have no subagents, so this one exists only in the temp workspace's .recipes.yml.
+  LEAD_RECIPE = {
+    'lead' => {
+      'description' => 'Coordinating a bug fix with an investigator and a reviewer subagent',
+      'files' => ['core/principles.md'],
+      'model' => 'sonnet',
+      'subagents' => [
+        [%w[name bug_investigator], %w[recipe bug], %w[model haiku]].to_h,
+        [%w[name reviewer], %w[recipe pr-review]].to_h
+      ]
+    }
+  }.freeze
 
   # Raised for any check that fails; the message names the check.
   class Failure < StandardError; end
 
   def initialize
+    # Squash output and README.md are UTF-8 whatever the shell locale says.
+    Encoding.default_external = Encoding::UTF_8
     @tmp_dirs = []
+    @runs = {}
+    @check_hits = []
     @tokens = JSON.parse(File.read(TOKENS_PATH))
     @recipes_config = YAML.safe_load_file(File.join(CORPUS_DIR, 'recipes.yml')).fetch('recipes')
     @git_identity = %w[user.name user.email].map { |key| git_config(key) }
@@ -61,11 +84,16 @@ class SquashDataGenerator
   def build
     corpus = corpus_files
     recipes = @recipes_config.map { |name, config| recipe_entry(name, config, corpus) }
+    subagents = subagents_entry
+    targets = targets_entry
     {
       benchmark:,
+      checks: {triggered: @check_hits.uniq},
       corpus: {files: corpus, unreferenced: unreferenced(recipes)},
       readme:,
-      recipes:
+      recipes:,
+      subagents:,
+      targets:
     }
   end
 
@@ -140,7 +168,11 @@ class SquashDataGenerator
       prepare_workspace(home, work, extra_recipes)
       before = workspace_files(work)
       log = run_ruly(args, home, work)
-      yield work, (workspace_files(work) - before).sort, log
+      command = "ruly squash #{args.join(' ')}"
+      @check_hits << command if CHECK_HEADERS.any? { |header| log.include?(header) }
+      created = (workspace_files(work) - before).sort
+      @runs[command] = created
+      yield work, created, log
     end
   end
 
@@ -176,6 +208,7 @@ class SquashDataGenerator
     }
     argv = [RbConfig.ruby, '-rbundler/setup', File.join(REPO_ROOT, 'bin/ruly'), 'squash', *args]
     output, status = Open3.capture2e(env, *argv, chdir: work)
+    output = output.force_encoding(Encoding::UTF_8)
     return output if status.success?
 
     tail = output.lines.last(OUTPUT_TAIL_LINES).join
@@ -272,6 +305,73 @@ class SquashDataGenerator
       reductionVsLoadAllPct: entry.fetch('reduction_vs_load_all_pct'),
       rulyTotal: entry.fetch('ruly_total')
     }
+  end
+
+  def subagents_entry
+    squash(['lead'], LEAD_RECIPE) do |work, created, _log|
+      agents = created.grep(AGENT_OUTPUT).map { |rel| {content: agent_content(work, rel), path: rel} }
+      check_model_fallback!(agents)
+      {
+        agents:,
+        command: 'ruly squash lead',
+        files: created,
+        recipeYaml: YAML.dump({'recipes' => LEAD_RECIPE}).delete_prefix("---\n")
+      }
+    end
+  end
+
+  # Agent files end with a "Last generated" timestamp that changes on every run; that one line is dropped so
+  # the JSON stays byte-identical across runs (the page says so). Everything else is stored as written.
+  def agent_content(work, rel)
+    content = File.read(File.join(work, rel))
+    stamps = content.scan(LAST_GENERATED).size
+    raise Failure, "lead: #{rel} has #{stamps} Last generated lines, expected 1" unless stamps == 1
+
+    content.sub(LAST_GENERATED, '')
+  end
+
+  # The real evidence for the fallback: bug_investigator sets its own model, reviewer inherits the recipe's.
+  def check_model_fallback!(agents)
+    expected = {'.claude/agents/bug_investigator.md' => 'haiku', '.claude/agents/reviewer.md' => 'sonnet'}
+    expected.each do |path, model|
+      agent = agents.find { |entry| entry[:path] == path }
+      raise Failure, "lead: #{path} not written" unless agent
+      raise Failure, "lead: #{path} lacks model: #{model}" unless agent[:content].include?("model: #{model}")
+    end
+  end
+
+  def targets_entry
+    default = "ruly squash #{TARGET_RECIPE}"
+    runs = [{command: default, files: @runs.fetch(default), flag: nil, notice: nil}]
+    runs << target_run(%w[-a agents])
+    runs << target_run(%w[-a claude-plugin])
+    {recipe: TARGET_RECIPE, runs:}
+  end
+
+  def target_run(flag_args)
+    args = [TARGET_RECIPE, *flag_args]
+    squash(args) do |work, created, log|
+      run = {
+        command: "ruly squash #{args.join(' ')}",
+        files: created,
+        flag: flag_args.join(' '),
+        notice: notice(log, args)
+      }
+      next run unless flag_args.last == 'claude-plugin'
+
+      manifest = File.read(File.join(work, PLUGIN_MANIFEST))
+      raise Failure, "#{run[:command]}: plugin.json carries an author key" if manifest.include?('"author"')
+
+      run.merge(manifest:)
+    end
+  end
+
+  # The notice line with its leading symbol and spaces removed; the rest of the log is never stored.
+  def notice(log, args)
+    line = log.lines.find { |entry| TARGET_NOTICES.any? { |text| entry.include?(text) } }
+    raise Failure, "ruly squash #{args.join(' ')}: no target notice in the output" unless line
+
+    line.sub(/\A[^\x21-\x7E]+/, '').strip
   end
 
   def benchmark

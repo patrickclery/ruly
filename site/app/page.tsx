@@ -1,4 +1,6 @@
+import Benchmark from "@/components/Benchmark";
 import CopyLine from "@/components/CopyLine";
+import { ChecksSection, DraftSection, SubagentsSection, SyncSection, TargetsSection } from "@/components/FeatureSections";
 import SquashView from "@/components/SquashView";
 import ThemeToggle from "@/components/ThemeToggle";
 import data from "@/lib/squash-data";
@@ -7,6 +9,9 @@ const REPO_URL = "https://github.com/patrickclery/ruly";
 
 const NAV = [
   { href: "#squash", label: "The squash" },
+  { href: "#subagents", label: "Subagents" },
+  { href: "#targets", label: "Targets" },
+  { href: "#benchmark", label: "Benchmark" },
   { href: "#install", label: "Install" },
 ];
 
@@ -18,7 +23,7 @@ export default function Home() {
     <>
       <a
         href="#main"
-        className="sr-only rounded-control bg-ink px-3 py-2 text-page focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:inline-flex focus:min-h-11 focus:items-center"
+        className="sr-only rounded-control bg-ink px-3 py-2 text-page focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:inline-flex focus:min-h-11 focus:items-center focus:px-3"
       >
         Skip to content
       </a>
@@ -88,6 +93,13 @@ export default function Home() {
             <SquashView recipes={data.recipes} corpus={data.corpus.files} />
           </div>
         </section>
+
+        <SubagentsSection subagents={data.subagents} />
+        <TargetsSection targets={data.targets} />
+        <SyncSection readme={data.readme} />
+        <ChecksSection triggered={data.checks.triggered} />
+        <Benchmark benchmark={data.benchmark} recipes={data.recipes} unreferenced={data.corpus.unreferenced} />
+        <DraftSection />
 
         <section id="install" aria-labelledby="install-title" className="border-t border-line bg-pane">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 py-14 lg:grid-cols-[minmax(0,20rem)_1fr]">

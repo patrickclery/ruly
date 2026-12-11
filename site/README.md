@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ruly site
 
-## Getting Started
+The landing page for ruly, published to GitHub Pages at `/ruly`. It is a Next.js static export: the
+page shows the files in `bench/fixtures/corpus` and the real output of squashing each of the
+fixture's recipes.
 
-First, run the development server:
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev     # http://localhost:3000/ruly
+npm run build   # static export to out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Data
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything the page shows as ruly input or output comes from `lib/squash-data.json`. Regenerate it
+with:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run data
+```
 
-## Learn More
+That runs `scripts/generate-squash-data.rb`, which copies `bench/fixtures/corpus` to a temp
+directory, runs the real `bin/ruly squash` for each recipe (plus the `-a agents` and
+`-a claude-plugin` targets and an extra `lead` recipe with subagents), and writes the JSON. It needs
+Ruby 3.3 or later and `bundle install` at the repo root. Token numbers are copied from
+`bench/results/tokens.json` and config blocks from the root `README.md`; nothing is typed by hand.
 
-To learn more about Next.js, take a look at the following resources:
+The script refuses to write the JSON if it finds a temp path, your home directory, your git name or
+email, an em dash or an emoji in it. Running it twice gives a byte-identical file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When the token numbers should change, refresh them first from the repo root:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+bundle exec ruby bench/tokens.rb
+```
 
-## Deploy on Vercel
+then run `npm run data` again.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The JSON is committed because the Pages workflow runs Node only, with no Ruby.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy
+
+`.github/workflows/deploy-site.yml` builds and deploys on every push to `main` that touches `site/`.
+Check the page locally before pushing.

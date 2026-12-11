@@ -75,9 +75,43 @@ export interface Readme {
   overridesYaml: string;
 }
 
+export interface AgentFile {
+  path: string;
+  /** as written, minus the one "Last generated" timestamp line */
+  content: string;
+}
+
+export interface Subagents {
+  recipeYaml: string;
+  command: string;
+  /** every file the squash created */
+  files: string[];
+  agents: AgentFile[];
+}
+
+export interface TargetRun {
+  /** null for the default target */
+  flag: string | null;
+  command: string;
+  files: string[];
+  /** the notice line ruly printed for this target, null for the default run */
+  notice: string | null;
+  /** plugin.json, only on the claude-plugin run */
+  manifest?: string;
+}
+
+export interface Targets {
+  recipe: string;
+  runs: TargetRun[];
+}
+
 export interface SquashData {
   corpus: { files: CorpusFile[]; unreferenced: string[] };
   recipes: Recipe[];
+  subagents: Subagents;
+  targets: Targets;
+  /** commands whose squash printed an ambiguous-link or duplicate-skill-requires check message */
+  checks: { triggered: string[] };
   benchmark: Benchmark;
   readme: Readme;
 }
