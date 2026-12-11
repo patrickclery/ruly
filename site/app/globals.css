@@ -1,64 +1,137 @@
 @import "tailwindcss";
 
-@theme {
-  --color-bg-primary: #0F172A;
-  --color-bg-secondary: #1E293B;
-  --color-bg-tertiary: #334155;
-  --color-accent: #22C55E;
-  --color-accent-glow: rgba(34, 197, 94, 0.15);
+/*
+ * Two token sets selected by data-theme on <html>. The inline script in layout.tsx sets it before
+ * paint; without JavaScript the media query below picks the set from the OS setting.
+ * Greys are true neutrals (R = G = B). The amber marker is a fill behind dark text, never a text color,
+ * and it marks only "this file is in the selected recipe" and the matching output section.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --page: #f4f4f4;
+  --pane: #ffffff;
+  --hover: #ebebeb;
+  --press: #dedede;
+  --border: #d4d4d4;
+  --control-border: #767676;
+  --ink: #171717;
+  --muted: #4d4d4d;
+  --dimmed: #666666;
+  --marker: #f2b544;
+  --on-marker: #171717;
+  --focus: #171717;
+  --track: #e6e6e6;
+  --bar: #4d4d4d;
 }
 
-/* Terminal glow effect */
-.terminal-glow {
-  box-shadow: 0 0 30px rgba(34, 197, 94, 0.1), 0 0 60px rgba(34, 197, 94, 0.05);
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #141414;
+  --pane: #1c1c1c;
+  --hover: #262626;
+  --press: #303030;
+  --border: #333333;
+  --control-border: #8c8c8c;
+  --ink: #ececec;
+  --muted: #b3b3b3;
+  --dimmed: #9c9c9c;
+  --marker: #d99a2e;
+  --on-marker: #141414;
+  --focus: #ececec;
+  --track: #2e2e2e;
+  --bar: #b3b3b3;
 }
 
-/* Subtle gradient background for hero */
-.hero-gradient {
-  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 197, 94, 0.08), transparent);
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --page: #141414;
+    --pane: #1c1c1c;
+    --hover: #262626;
+    --press: #303030;
+    --border: #333333;
+    --control-border: #8c8c8c;
+    --ink: #ececec;
+    --muted: #b3b3b3;
+    --dimmed: #9c9c9c;
+    --marker: #d99a2e;
+    --on-marker: #141414;
+    --focus: #ececec;
+    --track: #2e2e2e;
+    --bar: #b3b3b3;
+  }
 }
 
-/* Feature card hover glow */
-.card-glow:hover {
-  box-shadow: 0 0 20px rgba(34, 197, 94, 0.08);
-  border-color: rgba(34, 197, 94, 0.3);
+@theme inline {
+  --color-page: var(--page);
+  --color-pane: var(--pane);
+  --color-hover: var(--hover);
+  --color-press: var(--press);
+  --color-line: var(--border);
+  --color-control: var(--control-border);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-dimmed: var(--dimmed);
+  --color-marker: var(--marker);
+  --color-on-marker: var(--on-marker);
+  --color-track: var(--track);
+  --color-bar: var(--bar);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --radius-pane: 6px;
+  --radius-control: 3px;
 }
 
-/* Respect reduced motion */
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Recipe switch: the output pane fades in. Opacity only, under 250ms. */
+@keyframes output-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.output-in {
+  animation: output-in 180ms ease-out;
+}
+
+/* Tree rows change marker state on recipe switch. */
+.marker-change {
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .output-in {
+    animation: none;
   }
-}
 
-/* Demo phase transitions */
-.demo-phase-enter {
-  animation: demoFadeIn 300ms ease-out forwards;
-}
-
-.demo-phase-exit {
-  animation: demoFadeOut 300ms ease-out forwards;
-}
-
-@keyframes demoFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes demoFadeOut {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-12px);
+  .marker-change {
+    transition: none;
   }
 }
