@@ -3,10 +3,10 @@ gsd_state_version: "1.0"
 current_phase: 03
 status: completed
 stopped_at: Phase 03 complete — all phases complete
-last_updated: "2026-11-13T09:19:56.395Z"
+last_updated: "2026-12-11T04:35:46.396Z"
 last_activity: 2026-11-13
 last_activity_desc: Phase 03 complete
-state_head: eb5b3318f2fc2b6a6aad41e4017b41d5002c82c7
+state_head: af4b9130d58dcabbb42ba03aa1bb6a8cecbeff1c
 progress:
   total_phases: 8
   completed_phases: 8
@@ -29,7 +29,7 @@ See: .planning/PROJECT.md (updated 2026-11-02)
 Phase: 03
 Plan: Not started
 Status: All phases complete
-Last activity: 2026-11-13 — Phase 03 complete
+Last activity: 2026-12-10 - Completed quick task 261210-ukk: Redesign site landing page as The squash
 
 Progress: [██████████] 100% (existing work)
 
@@ -140,6 +140,7 @@ None yet.
 | # | Description | Date | Commit | Directory |
 |---|-------------|------|--------|-----------|
 | 261108-fxc | Update demo site for phases 4-8 and merge to main | 2026-11-08 | 31ceba0 | [261108-fxc-update-demo-site-for-phases-4-8-and-merg](./quick/261108-fxc-update-demo-site-for-phases-4-8-and-merg/) |
+| 261210-ukk | Redesign site landing page as The squash (real fixture data, split view, light/dark) | 2026-12-10 | af4b913 | [261210-ukk-redesign-site-landing-page-as-the-squash](./quick/261210-ukk-redesign-site-landing-page-as-the-squash/) |
 
 ## Deferred Verification
 
