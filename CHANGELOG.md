@@ -12,6 +12,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `ruly stats` and `ruly squash` without a recipe crashed with `Errno::ENOENT` when ruly was installed
   as a gem, which has no `rules/` directory. They now read the mirrored remotes, and `ruly stats`
   writes `stats.md` to the current directory in that case.
+- Generated subagent files list `skills:` and `mcpServers:` as YAML lists. They were written as one
+  quoted string (`"[playwright, Ref]"`).
+- `ruly squash -a claude-plugin` without a recipe always asks for a recipe, even when no rule files
+  can be found.
 
 ## [0.4.0] - 2026-11-02
 

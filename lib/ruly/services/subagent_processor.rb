@@ -346,7 +346,7 @@ module Ruly
       end
 
       # Write YAML frontmatter to agent file.
-      # With `context[:plugin]` (Claude Code plugin agents) skills are a YAML list and the
+      # With `context[:plugin]` (Claude Code plugin agents) the
       # permissionMode, hooks and mcpServers keys are omitted: Claude Code ignores them for plugin
       # agents, and the parent's hooks and MCP servers ship in hooks/hooks.json and .mcp.json.
       # @param output [IO] output stream
@@ -364,12 +364,8 @@ module Ruly
           return write_frontmatter_block(output, frontmatter, context)
         end
 
-        if context[:skill_names]&.any?
-          frontmatter['skills'] = "[#{context[:skill_names].join(', ')}]"
-        end
-        if context[:mcp_servers]&.any?
-          frontmatter['mcpServers'] = "[#{context[:mcp_servers].join(', ')}]"
-        end
+        frontmatter['skills'] = context[:skill_names] if context[:skill_names]&.any?
+        frontmatter['mcpServers'] = context[:mcp_servers].to_a if context[:mcp_servers]&.any?
         frontmatter['permissionMode'] = 'bypassPermissions'
 
         if context[:hooks].is_a?(Hash) && context[:hooks].any?

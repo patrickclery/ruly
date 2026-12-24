@@ -59,12 +59,18 @@ module Ruly
         stripped.empty? ? requested : stripped
       end
 
+      # @param recipe_name [String, nil] recipe name
+      # @raise [Ruly::Error] when no recipe was given
+      def require_recipe!(recipe_name)
+        raise Ruly::Error, '-a claude-plugin needs a recipe: ruly squash RECIPE -a claude-plugin' unless recipe_name
+      end
+
       # Validate the recipe the plugin is built from.
       # @param recipe_name [String, nil] recipe name
       # @param recipe_config [Hash, Array, nil] recipe configuration
       # @raise [Ruly::Error] no recipe, an Array recipe, or a name unsafe or reserved for a plugin
       def validate_recipe!(recipe_name, recipe_config)
-        raise Ruly::Error, '-a claude-plugin needs a recipe: ruly squash RECIPE -a claude-plugin' unless recipe_name
+        require_recipe!(recipe_name)
 
         if recipe_config.is_a?(Array)
           raise Ruly::Error, "-a claude-plugin needs a Hash recipe; '#{recipe_name}' is an agent (Array) recipe"

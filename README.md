@@ -1383,7 +1383,9 @@ name: frontend_engineer
 description: Frontend feature development - React/TypeScript with TDD
 tools: Bash, Read, Write, Edit, Glob, Grep
 model: inherit
-mcpServers: "[playwright, Ref]"
+mcpServers:
+- playwright
+- Ref
 permissionMode: bypassPermissions
 hooks:
   WorktreeCreate:

@@ -74,9 +74,9 @@ RSpec.describe Ruly::Services::SubagentProcessor do
   describe '.write_agent_frontmatter without plugin:' do
     let(:parsed) { parsed_frontmatter(base_context.merge(skill_names: ['review'])) }
 
-    it 'writes the claude-target frontmatter unchanged' do
+    it 'writes skills and mcpServers as YAML lists' do
       expect(parsed.slice('skills', 'mcpServers', 'permissionMode'))
-        .to eq('mcpServers' => '[grafana]', 'permissionMode' => 'bypassPermissions', 'skills' => '[review]')
+        .to eq('mcpServers' => ['grafana'], 'permissionMode' => 'bypassPermissions', 'skills' => ['review'])
     end
 
     it 'still writes the parent hooks' do

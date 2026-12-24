@@ -57,6 +57,7 @@ module Ruly
       guard_home_directory!
       Services::SourceProcessor.reset_failed_sources!
       agent = normalize_agent(options[:agent])
+      guard_plugin_recipe!(agent, recipe_name)
 
       sources, recipe_config = load_sources(recipe_name)
       requested = Services::AgentsMd.output_file(options[:output_file], agent)
@@ -297,6 +298,13 @@ module Ruly
     def warn_config_keys
       @warned_config_keys ||= Set.new
       Services::RecipeLoader.config_warnings.each { |message| warn message if @warned_config_keys.add?(message) }
+    end
+
+    # Ask for the missing recipe before loading sources, which can fail for unrelated reasons.
+    def guard_plugin_recipe!(agent, recipe_name)
+      Services::ClaudePlugin.require_recipe!(recipe_name) if agent == Services::ClaudePlugin::AGENT
+    rescue Ruly::Error => e
+      raise Thor::Error, "\u274C #{e.message}"
     end
 
     # Validate before anything is written (dry run included): subagent names (they become agent file
@@ -630,17 +638,6 @@ module Ruly
       return :standard if val.is_a?(Hash)
 
       :invalid
-    end
-
-    def add_agent_files_to_remove(agent, files_to_remove)
-      agent_dir = ".#{agent.downcase}"
-      if Dir.exist?(agent_dir)
-        pattern = agent.downcase == 'cursor' ? "#{agent_dir}/**/*.mdc" : "#{agent_dir}/**/*.md"
-        Dir.glob(pattern).each { |f| files_to_remove << f }
-        files_to_remove << "#{agent_dir}/"
-      end
-      local_file = "#{agent.upcase}.local.md" unless agent.downcase == 'cursor'
-      files_to_remove << local_file if local_file && File.exist?(local_file)
     end
   end
 end
