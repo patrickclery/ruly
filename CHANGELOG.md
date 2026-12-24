@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- `ruly stats` and `ruly squash` without a recipe crashed with `Errno::ENOENT` when ruly was installed
+  as a gem, which has no `rules/` directory. They now read the mirrored remotes, and `ruly stats`
+  writes `stats.md` to the current directory in that case.
+
 ## [0.4.0] - 2026-11-02
 
 Ruly can package a recipe as a Claude Code plugin directory, to load with `claude --plugin-dir` or

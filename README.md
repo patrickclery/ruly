@@ -444,6 +444,10 @@ Ruly provides a CLI for managing and compiling your AI assistant rules.
 ruly squash
 ```
 
+Without a recipe, `ruly squash` and `ruly stats` read every rule file in ruly's own `rules/`
+directory. When it is missing or empty, as in an installed gem, they read the remotes mirrored in
+`~/.config/ruly/remotes/` instead.
+
 **Use a specific recipe:**
 
 ```bash
@@ -478,7 +482,8 @@ ruly stats rails -o tokens.md
 ```
 
 `ruly stats` writes `stats.md` (per-file token counts, per-recipe totals, orphaned files, circular
-`requires:` chains) to the rules directory unless `-o` is given. With no recipe source configured, it
+`requires:` chains) to the rules directory, or to the current directory when ruly has no `rules/`
+directory of its own, unless `-o` is given. With no recipe source configured, it
 still writes the per-file counts and warns on stderr that recipe totals are skipped.
 
 **Clean up generated files:**

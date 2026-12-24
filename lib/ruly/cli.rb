@@ -198,13 +198,14 @@ module Ruly
     desc 'stats [RECIPE]', 'Generate stats.md with file token counts sorted by size'
     option :output, aliases: '-o', default: 'stats.md', type: :string
     def stats(recipe_name = nil)
-      sources = recipe_name ? load_sources(recipe_name).first : Services::SquashHelpers.collect_local_sources(rules_dir)
+      sources = recipe_name ? load_sources(recipe_name).first : collect_local_sources
       resolved = sources.filter_map { |s| s[:type] == 'local' ? (p = find_rule_file(s[:path])) && s.merge(path: p) : s }
       puts "📊 Analyzing #{resolved.size} files..."
       out = options[:output]
-      out = File.join(rules_dir, out) if out == 'stats.md'
+      out = File.join(rules_dir, out) if out == 'stats.md' && rules_dir?
       Operations::Stats.display_result(Operations::Stats.call(output_file: out, recipes: recipes_for_stats,
-                                                              rules_dir:, sources: resolved))
+                                                              rules_dir: (rules_dir if rules_dir?),
+                                                              sources: resolved))
     end
 
     private
@@ -345,7 +346,23 @@ module Ruly
 
     def rules_dir = @rules_dir ||= File.join(gem_root, 'rules')
 
-    def collect_local_sources = Services::SquashHelpers.collect_local_sources(rules_dir)
+    # An installed gem ships without rules/, and an uninitialized submodule leaves it empty.
+    def rules_dir? = Dir.exist?(rules_dir) && !Dir.empty?(rules_dir)
+
+    # Every rule file: from rules/ when present, otherwise from the mirrored remotes.
+    # @raise [Thor::Error] when there is neither
+    def collect_local_sources
+      return Services::SquashHelpers.collect_local_sources(rules_dir) if rules_dir?
+
+      load_all_recipes
+      mirrors = Services::RecipeLoader.recipe_base_dirs.values.uniq
+      if mirrors.empty?
+        raise Thor::Error, "\u274C No rule files found: #{rules_dir} is missing or empty and no remote is mirrored. " \
+                           'Add `remotes:` to ~/.config/ruly/recipes.yml, then run `ruly squash --sync`.'
+      end
+
+      mirrors.flat_map { |dir| Services::SquashHelpers.collect_local_sources(dir, prefix: "#{dir}/") }
+    end
 
     # The plugin dir is replaced by ClaudePlugin.write, after its checks pass.
     def prepare_output(output_file, agent)

@@ -141,12 +141,13 @@ module Ruly
 
       # Collect all local sources from the rules directory (non-recipe mode).
       # @param rules_dir [String] path to the rules directory
+      # @param prefix [String] what replaces "rules_dir/" in each source path
       # @return [Array<Hash>] source entries
-      def collect_local_sources(rules_dir)
+      def collect_local_sources(rules_dir, prefix: 'rules/')
         sources = []
         Find.find(rules_dir) do |path|
           if path.end_with?('.md', '.mdc')
-            relative_path = path.sub("#{rules_dir}/", 'rules/')
+            relative_path = path.sub("#{rules_dir}/", prefix)
             sources << {path: relative_path, type: 'local'}
           end
         end
