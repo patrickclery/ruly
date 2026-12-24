@@ -273,13 +273,17 @@ RSpec.describe Ruly::CLI do
     end
 
     describe '#get_source_key' do
-      it 'returns full path for local files' do
+      it 'returns the real path for local files' do
         source = {path: 'rules/test.md', type: 'local'}
-        allow(cli).to receive(:find_rule_file).with('rules/test.md').and_return('/full/path/rules/test.md')
+        target = File.join(Dir.home, 'target.md')
+        link = File.join(Dir.home, 'link.md')
+        File.write(target, '# Test')
+        File.symlink(target, link)
+        allow(cli).to receive(:find_rule_file).with('rules/test.md').and_return(link)
 
         result = cli.send(:get_source_key, source)
 
-        expect(result).to eq('/full/path/rules/test.md')
+        expect(result).to eq(File.realpath(target))
       end
 
       it 'returns original path when file not found' do

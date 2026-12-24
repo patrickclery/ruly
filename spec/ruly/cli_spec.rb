@@ -168,11 +168,8 @@ RSpec.describe Ruly::CLI do
       FileUtils.mkdir_p(File.join(test_dir, 'rules'))
       File.write(File.join(test_dir, 'rules', 'test.md'), '# Test Rule')
 
-      # Mock gem_root and rules_dir for all tests in this describe block
-
-      # Also mock recipes_file to use test directory by default
-      allow(cli).to receive_messages(gem_root: test_dir, recipes_file: File.join(test_dir, 'recipes.yml'),
-                                     rules_dir: File.join(test_dir, 'rules'))
+      # `invoke` builds a fresh CLI instance, so stubs on `cli` would not reach it
+      ENV['RULY_HOME'] = test_dir
     end
 
     it 'creates the output file' do
@@ -180,7 +177,7 @@ RSpec.describe Ruly::CLI do
 
       expect(File.exist?('CLAUDE.local.md')).to be(true)
       content = File.read('CLAUDE.local.md')
-      expect(content).to include('Combined Ruly Documentation')
+      expect(content).to include('# Test Rule')
     end
 
     it 'raises error for non-existent recipe' do
@@ -270,8 +267,9 @@ RSpec.describe Ruly::CLI do
 
         cli.invoke(:clean, [], agent: 'cursor')
 
-        expect(Dir.exist?('.cursor')).to be(false)
         expect(File.exist?('CURSOR.local.md')).to be(false)
+        # ruly never writes to .cursor/, so whatever is there belongs to the user
+        expect(File.exist?('.cursor/commands/test.md')).to be(true)
       end
 
       it 'does not remove files for other agents' do
@@ -299,21 +297,11 @@ RSpec.describe Ruly::CLI do
         File.write('CLAUDE.local.md', '# Claude')
         FileUtils.mkdir_p('.claude')
 
-        # Mock add_agent_files_to_remove to add duplicates
-        allow(cli).to receive(:add_agent_files_to_remove) do |_agent, files|
-          files << 'CLAUDE.local.md' # Duplicate
-          files << 'CLAUDE.local.md' # Another duplicate
-          files << '.claude/'
-        end
+        # .mcp.json is both the -o file and the MCP file clean always removes
+        File.write('.mcp.json', '{}')
 
-        # Check that duplicates are removed - the output should only show the file once
-        expect { cli.invoke(:clean, [], dry_run: true) }.to output(%r{CLAUDE\.local\.md.*\n.*- \.claude/}m).to_stdout
-
-        # Verify the file list doesn't have duplicates by checking the actual implementation
-        files_to_remove = []
-        cli.send(:add_agent_files_to_remove, 'claude', files_to_remove)
-        files_to_remove.uniq!
-        expect(files_to_remove.count('CLAUDE.local.md')).to be <= 1
+        expect { cli.invoke(:clean, [], dry_run: true, output_file: '.mcp.json') }
+          .to output(%r{Would remove:\n   - \.claude/\n   - \.mcp\.json\n\z}).to_stdout
       end
     end
   end
@@ -324,12 +312,11 @@ RSpec.describe Ruly::CLI do
       FileUtils.mkdir_p(File.join(test_dir, 'rules'))
       File.write(File.join(test_dir, 'rules', 'test.md'), '# Test Rule')
 
-      # Mock gem_root and recipes_file to use test directory
-      allow(cli).to receive_messages(gem_root: test_dir, recipes_file: File.join(test_dir, 'recipes.yml'),
-                                     rules_dir: File.join(test_dir, 'rules'))
+      # `invoke` builds a fresh CLI instance, so stubs on `cli` would not reach it
+      ENV['RULY_HOME'] = test_dir
 
-      # Create empty recipes file to prevent loading external recipes
-      File.write(File.join(test_dir, 'recipes.yml'), {'recipes' => {}}.to_yaml)
+      recipes = {'rails' => {'description' => 'Rails', 'files' => ['rules/test.md']}}
+      File.write(File.join(test_dir, '.recipes.yml'), {'recipes' => recipes}.to_yaml)
     end
 
     it 'cleans existing files before squashing' do
@@ -348,7 +335,7 @@ RSpec.describe Ruly::CLI do
       # Force UTF-8 encoding when reading the file
       content = File.read('CLAUDE.local.md', encoding: 'UTF-8')
       expect(content).not_to include('Old content')
-      expect(content.length).to be > 100 # Should have some content
+      expect(content).to include('# Test Rule')
 
       # Old .claude directory should have been cleaned
       expect(File.exist?('.claude/commands/old.md')).to be(false)
@@ -404,9 +391,10 @@ RSpec.describe Ruly::CLI do
       cli.invoke(:squash, [], agent: 'cursor', clean: true, output_file: 'CURSOR.local.md')
 
       # The clean should have been invoked with cursor agent
-      # Old cursor files should be gone
-      expect(File.exist?('.cursor/old.mdc')).to be(false)
-      expect(File.exist?('CURSOR.local.md')).to be(true)
+      expect(File.read('CURSOR.local.md')).to include('# Test Rule')
+      expect(File.read('CURSOR.local.md')).not_to include('Old cursor content')
+      # ruly never writes to .cursor/, so whatever is there belongs to the user
+      expect(File.exist?('.cursor/old.mdc')).to be(true)
     end
   end
 
@@ -416,8 +404,8 @@ RSpec.describe Ruly::CLI do
       FileUtils.mkdir_p(File.join(test_dir, 'rules'))
       File.write(File.join(test_dir, 'rules', 'test.md'), '# Test Rule')
 
-      # Mock gem_root
-      allow(cli).to receive_messages(gem_root: test_dir, rules_dir: File.join(test_dir, 'rules'))
+      # `invoke` builds a fresh CLI instance, so stubs on `cli` would not reach it
+      ENV['RULY_HOME'] = test_dir
     end
 
     describe '--git-ignore option' do
@@ -468,8 +456,10 @@ RSpec.describe Ruly::CLI do
       it 'includes command files directory for Claude agent' do
         FileUtils.mkdir_p(File.join(test_dir, 'rules', 'commands'))
         File.write(File.join(test_dir, 'rules', 'commands', 'cmd.md'), '# Cmd')
+        recipes = {'with-command' => {'commands' => ['rules/commands/cmd.md'], 'files' => ['rules/test.md']}}
+        File.write('.recipes.yml', {'recipes' => recipes}.to_yaml)
 
-        cli.invoke(:squash, [], agent: 'claude', git_ignore: true)
+        cli.invoke(:squash, ['with-command'], agent: 'claude', git_ignore: true)
 
         content = File.read('.gitignore')
         expect(content).to include('.claude/commands/')

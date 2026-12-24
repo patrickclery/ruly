@@ -226,7 +226,7 @@ RSpec.describe Ruly::CLI do
       end
 
       it 'processes files in correct dependency order' do
-        sources = [{path: 'test_rules/commands/bug/diagnose.md', type: 'local'}]
+        sources = [{category: :command, path: 'test_rules/commands/bug/diagnose.md', type: 'local'}]
 
         local_sources, command_files, = cli.send(:process_sources_for_squash, sources, 'claude', {}, {})
 

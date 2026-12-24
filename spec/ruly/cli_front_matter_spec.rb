@@ -7,7 +7,7 @@ RSpec.describe Ruly::CLI do
 
   describe '#strip_metadata_from_frontmatter' do
     describe 'with keep_frontmatter: false (default)' do
-      it 'strips all frontmatter and returns just body content' do
+      it 'keeps only Claude Code directives such as description' do
         content = <<~MD
           ---
           description: Test file
@@ -19,11 +19,7 @@ RSpec.describe Ruly::CLI do
 
         result = cli.send(:strip_metadata_from_frontmatter, content)
 
-        expect(result).not_to include('---')
-        expect(result).not_to include('description:')
-        expect(result).not_to include('author:')
-        expect(result).to start_with("\n# Content")
-        expect(result).to include('Body text')
+        expect(result).to eq("---\ndescription: Test file\n---\n# Content\nBody text\n")
       end
 
       it 'strips frontmatter even when it contains non-metadata fields' do
@@ -195,7 +191,7 @@ RSpec.describe Ruly::CLI do
       FileUtils.rm_rf(test_dir)
     end
 
-    it 'strips all frontmatter by default' do
+    it 'strips all frontmatter except Claude Code directives by default' do
       File.write(File.join(rules_dir, 'test.md'), <<~MD)
         ---
         description: Test rule
@@ -228,7 +224,7 @@ RSpec.describe Ruly::CLI do
       expect { cli.squash }.to output.to_stdout
 
       output_content = File.read(File.join(test_dir, 'output.md'), encoding: 'UTF-8')
-      expect(output_content).not_to include('description: Test rule')
+      expect(output_content).to include('description: Test rule')
       expect(output_content).not_to include('author: Test Author')
       expect(output_content).to include('# Test Rule')
       expect(output_content).to include('Some content here.')
