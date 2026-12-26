@@ -142,6 +142,7 @@ None yet.
 | 261108-fxc | Update demo site for phases 4-8 and merge to main | 2026-11-08 | 31ceba0 | [261108-fxc-update-demo-site-for-phases-4-8-and-merg](./quick/261108-fxc-update-demo-site-for-phases-4-8-and-merg/) |
 | 261210-ukk | Redesign site landing page as The squash (real fixture data, split view, light/dark) | 2026-12-10 | af4b913 | [261210-ukk-redesign-site-landing-page-as-the-squash](./quick/261210-ukk-redesign-site-landing-page-as-the-squash/) |
 | 3 | Make bare ruly stats and squash read mirrored remotes when the gem has no rules/ directory | 2026-12-24 | 40669a7 | — |
+| 4 | Print the recipe-not-found error once, with the available recipes in the same message | 2026-12-26 | 3a190fa | — |
 | 4 | Fix all 27 rspec failures (quick-261224-kqs) | 2026-12-24 | b5458af | — |
 
 ## Deferred Verification
