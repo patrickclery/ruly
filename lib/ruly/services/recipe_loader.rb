@@ -247,9 +247,8 @@ module Ruly
         recipe = recipes[recipe_name]
         return recipe if recipe
 
-        puts "\u274C Recipe '#{recipe_name}' not found"
-        puts "Available recipes: #{recipes.keys.join(', ')}"
-        raise Thor::Error, "Recipe '#{recipe_name}' not found"
+        raise Thor::Error,
+              "\u274C Recipe '#{recipe_name}' not found\nAvailable recipes: #{recipes.keys.join(', ')}"
       end
 
       # Processes the 'files' key from a recipe config.
